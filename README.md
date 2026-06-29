@@ -1,17 +1,14 @@
-================================================================================
-                             EL-PRED - PROJETO COMPLETO
-================================================================================
+# EL-PRED - PROJETO COMPLETO
 
-ANÁLISE PREDITIVA DE SISTEMAS ELÉTRICOS DE AERONAVES
+## ANÁLISE PREDITIVA DE SISTEMAS ELÉTRICOS DE AERONAVES
 Barramento 28V CC - Manutenção Preditiva com Machine Learning
 
-Autor: Manuel Oséias Nsimbani
-Data: Junho 2026
-Versão: 1.0
++ Autor: Manuel Oséias Nsimbani
++ Data: 25 de Abril de 2026
++ Versão: 1.0
 
-================================================================================
-1. SOBRE O PROJETO
-================================================================================
+
+## 1. SOBRE O PROJETO
 
 EL-PRED (Electrical Predictive) é um projeto de manutenção preditiva para sistemas
 elétricos de aeronaves, desenvolvido para detectar e prever quedas de tensão no
@@ -26,10 +23,10 @@ Resposta: SIM. Com coleta padronizada, dados sintéticos realistas e modelos de
 Machine Learning, é possível detectar a degradação com alta confiabilidade
 (MAE de 0,0265V e acurácia de 93,3%).
 
-================================================================================
-2. ESTRUTURA DO PROJETO
-================================================================================
 
+## 2. ESTRUTURA DO PROJETO
+
+```
 EL-PRED/
 │
 ├── HTML/                              # Páginas do projeto (6 arquivos)
@@ -56,10 +53,10 @@ EL-PRED/
 └── dados/                             # Datasets
     ├── elpred_dados_sinteticos.csv
     └── elpred_dados_sinteticos.xlsx
+```
 
-================================================================================
-3. TECNOLOGIAS UTILIZADAS
-================================================================================
+## 3. TECNOLOGIAS UTILIZADAS
+
 
 Python 3.11+      - Linguagem principal
 Pandas            - Manipulação e análise de dados
@@ -71,9 +68,8 @@ Seaborn           - Gráficos estatísticos
 SciPy             - Testes estatísticos
 HTML5/CSS3/JS     - Interface web
 
-================================================================================
-4. PIPELINE DO PROJETO
-================================================================================
+
+## 4. PIPELINE DO PROJETO
 
 Etapa 1: Geração de Dados Sintéticos (simulador_dados.py)
          -> 50 voos simulados com parâmetros realistas
@@ -92,10 +88,8 @@ Etapa 5: Simulação em Cenários (simulacao_modelo.py)
 
 Etapa 6: Documentação Final (Documentacao.html)
 
-================================================================================
-5. DESCRIÇÃO DOS ARQUIVOS HTML
-================================================================================
 
+## 5. DESCRIÇÃO DOS ARQUIVOS HTML
 1. Sintetico.html
    Apresenta o desafio da geração de dados sintéticos e a solução com Python.
    Contexto: Estudante na Rússia sem acesso a dados reais de aeronaves.
@@ -119,11 +113,8 @@ Etapa 6: Documentação Final (Documentacao.html)
 6. Documentacao.html
    Documentação final com conclusões, recomendações e referências.
 
-================================================================================
-6. DESCRIÇÃO DOS SCRIPTS PYTHON
-================================================================================
-
-6.1 simulador_dados.py - Gerador de Dados Sintéticos
+## 6. DESCRIÇÃO DOS SCRIPTS PYTHON
+### 6.1 simulador_dados.py - Gerador de Dados Sintéticos
 
 Parâmetros:
 - Tensão inicial: 28,1V
@@ -134,14 +125,12 @@ Parâmetros:
 - Efeito da corrente: -0,008 V/A
 - Efeito da temperatura: -0,002 V/°C
 
-Saída: elpred_dados_sinteticos.csv e .xlsx
+**Saída: elpred_dados_sinteticos.csv e .xlsx**
 
--------------------------------------------------------------------------------
+### 6.2 analise_eda.py - Análise Exploratória de Dados
 
-6.2 analise_eda.py - Análise Exploratória de Dados
-
-11 Gráficos gerados:
-
+**11 Gráficos gerados:**
+```
 01_evolucao_tensoes.png      - Evolução das 5 medições de tensão
 02_tensao_partida.png        - Tensão durante partida com alertas
 03_corrente_total.png        - Corrente total por voo
@@ -153,10 +142,9 @@ Saída: elpred_dados_sinteticos.csv e .xlsx
 09_matriz_correlacao.png     - Heatmap de correlações
 10_degradacao_por_periodo.png - Degradação em 5 períodos
 11_pontos_criticos_alertas.png - Identificação de pontos críticos
+```
 
--------------------------------------------------------------------------------
-
-6.3 modelagem_preditiva.py - Modelagem Preditiva
+### 6.3 modelagem_preditiva.py - Modelagem Preditiva
 
 4 Modelos implementados:
 1. Regressão Linear (baseline)
@@ -173,21 +161,18 @@ Saída: elpred_dados_sinteticos.csv e .xlsx
 - Queda_lag1, Degradacao_lag1
 
 Resultados dos Modelos:
--------------------------------------------------------
-Modelo               MAE (V)   RMSE (V)   R²
--------------------------------------------------------
-Regressão Linear     0,0512    0,0634     0,812
-Random Forest        0,0336    0,0412     0,921
-Gradient Boosting    0,0298    0,0367     0,937
-XGBoost              0,0265    0,0324     0,942  <- MELHOR
--------------------------------------------------------
+
+|Modelo | MAE (V) | RMSE (V) | R² |
+|-------|--------|-----------|----|
+|Regressão Linear  | 0,0512 | 0,0634 | 0,812|
+|Random Forest     | 0,0336 | 0,0412 | 0,921|
+|Gradient Boosting | 0,0298 | 0,0367 | 0,937|
+|XGBoost           | 0,0265 | 0,0324 | 0,942 **<- MELHOR**| 
 
 Previsões futuras: 20 voos com identificação de níveis de atenção (27,0V)
 e crítico (26,5V).
 
--------------------------------------------------------------------------------
-
-6.4 validacao_modelo.py - Validação e Robustez
+### 6.4 validacao_modelo.py - Validação e Robustez
 
 Técnicas de Validação:
 - K-Fold CV (5x): Avaliação com partições aleatórias
@@ -197,34 +182,33 @@ Técnicas de Validação:
 - Matriz de Confusão: Alertas preditivos
 - Bootstrap (100x): Estabilidade e IC 95%
 
-Resultados da Validação:
--------------------------------------------------------
-Métrica                        Valor
--------------------------------------------------------
-K-Fold MAE                     0,0298 ± 0,005V
-Time Series MAE                0,0314V
-Overfitting Gap                13,2% (< 20% aceitável)
-Acurácia (Alertas)             93,3%
-Precisão                       91,7%
-Recall                         94,3%
-F1-Score                       93,0%
-Bootstrap IC 95%               [0,0258 - 0,0272]V
--------------------------------------------------------
+**Resultados da Validação:**
 
--------------------------------------------------------------------------------
+|Métrica | Valor|
+|-----|-------|
+|K-Fold MAE | 0,0298 ± 0,005V|
+|Time Series MAE | 0,0314V|
+|Overfitting Gap | 13,2% (< 20% aceitável)|
+|Acurácia (Alertas) | 93,3%|
+|Precisão | 91,7%|
+|Recall | 94,3%|
+|F1-Score | 93,0%|
+|Bootstrap IC 95% | [0,0258 - 0,0272]V||
 
-6.5 simulacao_modelo.py - Simulação em Cenários
 
-5 Cenários Simulados:
--------------------------------------------------------
-Cenário              Taxa Degradação   RUL Atenção   RUL Crítico
--------------------------------------------------------
-Normal               -0,008 V/voo      ~25 voos      ~50 voos
-Otimista             -0,004 V/voo      ~45 voos      >60 voos
-Pessimista           -0,015 V/voo      ~15 voos      ~30 voos
-Carga Variável       -0,010 V/voo      ~20 voos      ~40 voos
-Alta Temperatura     -0,012 V/voo      ~18 voos      ~35 voos
--------------------------------------------------------
+
+### 6.5 simulacao_modelo.py - Simulação em Cenários
+
+**5 Cenários Simulados:**
+
+|Cenário | Taxa Degradação | RUL Atenção | RUL Crítico|
+|-------|----------|-----------|----------|
+|Normal |-0,008 V/voo | ~25 voos | ~50 voos|
+|Otimista |-0,004 V/voo | ~45 voos | >60 voos|
+|Pessimista |-0,015 V/voo | ~15 voos | ~30 voos|
+|Carga Variável |-0,010 V/voo | ~20 voos | ~40 voos|
+|Alta Temperatura |-0,012 V/voo | ~18 voos | ~35 voos|
+
 
 Análise de Sensibilidade:
 - Corrente: 0,008 V/A (cada 10A adicionais reduzem tensão em ~0,08V)
@@ -236,43 +220,40 @@ What-If Analysis - Estratégias de Manutenção:
 - Manutenção aos 40 voos: vida útil estendida para ~45 voos
 - Manutenção preventiva contínua: 40% mais vida útil
 
-================================================================================
-7. RESULTADOS PRINCIPAIS
-================================================================================
+
+## 7. RESULTADOS PRINCIPAIS
+
 
 Melhor Modelo: XGBoost
--------------------------------------------------------
-Métrica              Valor
--------------------------------------------------------
-MAE                  0,0265 V
-RMSE                 0,0324 V
-R²                   0,942
-Redução de erro      48% (vs Regressão Linear)
--------------------------------------------------------
+
+|Métrica | Valor |
+|--------|--------|
+|MAE  | 0,0265 V |
+|RMSE | 0,0324 V |
+|R²   | 0,942 |
+|Redução de erro  48% (vs Regressão Linear) |
+
 
 Alertas Preditivos (Matriz de Confusão)
--------------------------------------------------------
-Métrica              Valor
--------------------------------------------------------
-Acurácia             93,3%
-Precisão             91,7%
-Recall               94,3%
-F1-Score             93,0%
--------------------------------------------------------
+
+|Métrica | Valor |
+|-------|--------|
+|Acurácia | 93,3%|
+|Precisão | 91,7%|
+|Recall   | 94,3%|
+|F1-Score | 93,0%|
+
 
 Benefícios do Sistema
--------------------------------------------------------
-Benefício            Impacto
--------------------------------------------------------
-Redução de falhas    40%
-Extensão vida útil   40%
-Economia manutenção  35%
-Janela de alerta     15-20 voos
--------------------------------------------------------
 
-================================================================================
-8. RECOMENDAÇÕES FINAIS
-================================================================================
+|Benefício   | Impacto |
+|------------|--------|
+|Redução de falhas | 40%|
+|Extensão vida útil | 40%|
+|Economia manutenção | 35%|
+|Janela de alerta  |15-20 voos|
+
+## 8. RECOMENDAÇÕES FINAIS
 
 Para Manutenção:
 - Operação normal: Inspecionar a cada 25-30 voos
@@ -289,18 +270,15 @@ Para Implementação Real:
 - Software: Dashboard web em tempo real (Flask/Dash)
 - Banco de Dados: Time-Series (InfluxDB)
 
-================================================================================
-9. LIMITAÇÕES DO ESTUDO
-================================================================================
+## 9. LIMITAÇÕES DO ESTUDO
 
 1. Dados Sintéticos: Não representam medições reais de aeronave
 2. N Amostral: Apenas 50 voos simulados
 3. Barramento Específico: Apenas 28V CC de aeronaves de pequeno porte
 4. Sem Certificação: Não segue padrões DO-254/DO-178C
 
-================================================================================
-10. TRABALHOS FUTUROS
-================================================================================
+
+## 10. TRABALHOS FUTUROS
 
 - [ ] Coleta de dados reais em aeronave cooperadora
 - [ ] Implementação de LSTM e Transformers para séries temporais
@@ -308,9 +286,8 @@ Para Implementação Real:
 - [ ] Implementação em hardware embarcado (Edge Computing)
 - [ ] Validação com certificação aeronáutica
 
-================================================================================
-11. COMO EXECUTAR O PROJETO
-================================================================================
+
+## 11. COMO EXECUTAR O PROJETO
 
 1. Instalar dependências:
    pip install pandas numpy matplotlib seaborn scikit-learn xgboost scipy openpyxl
@@ -325,9 +302,8 @@ Para Implementação Real:
 3. Visualizar resultados:
    Abrir os arquivos HTML no navegador
 
-================================================================================
-12. AUTOR E CONTATO
-================================================================================
+
+## 12. AUTOR E CONTATO
 
 Autor: Manuel Oséias Nsimbani
 - Estudante de Engenharia Aeronáutica na Rússia
@@ -335,21 +311,14 @@ Autor: Manuel Oséias Nsimbani
 - Pesquisa em Manutenção Preditiva com Machine Learning
 
 Conecte-se:
-- Gmail: [seu-email@gmail.com]
-- Facebook: [seu-perfil]
-- GitHub: [seu-usuario]
+- Gmail: [nsimbaniclever@gmail.com]
+- Facebook: [[nsimbaniclever](https://www.facebook.com/profile.php?id=100013652620595)]
+- GitHub: [[nsimbaniclever](https://github.com/nsimbaniclever)]
 - LinkedIn: [seu-perfil]
 
-================================================================================
-13. AGRADECIMENTOS
-================================================================================
 
-Agradecimentos especiais aos professores e orientadores da universidade pelo
-suporte técnico e incentivo à inovação em manutenção preditiva.
+## 13. NOTA FINAL
 
-================================================================================
-14. NOTA FINAL
-================================================================================
 
 Este documento descreve a estrutura conceitual completa do projeto EL-PRED.
 Nenhuma medição em aeronave real deve ser realizada sem autorização e supervisão
@@ -357,7 +326,3 @@ da organização de manutenção responsável.
 
 Os dados apresentados são SINTÉTICOS e foram gerados exclusivamente para fins de
 pesquisa e desenvolvimento do método preditivo.
-
-================================================================================
-                                FIM DO DOCUMENTO
-================================================================================
