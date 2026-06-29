@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Documentação Final | Conclusões e Resultados</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Documentação Final e Conclusões</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button id="closeMenuBtn" type="button" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#executive" class="menu-link"><i class="fas fa-chalkboard-user"></i> Resumo Executivo</a>
+            <a href="#research" class="menu-link"><i class="fas fa-question-circle"></i> Pergunta Central</a>
+            <a href="#findings" class="menu-link"><i class="fas fa-chart-line"></i> Principais Descobertas</a>
+            <a href="#validation" class="menu-link"><i class="fas fa-check-double"></i> Validação</a>
+            <a href="#simulation" class="menu-link"><i class="fas fa-chart-simple"></i> Simulação de Cenários</a>
+            <a href="#recommendations" class="menu-link"><i class="fas fa-tools"></i> Recomendações</a>
+            <a href="#limitations" class="menu-link"><i class="fas fa-exclamation-triangle"></i> Limitações</a>
+            <a href="#future" class="menu-link"><i class="fas fa-rocket"></i> Trabalhos Futuros</a>
+            <a href="#skills" class="menu-link"><i class="fas fa-code"></i> Habilidades</a>
+            <a href="#references" class="menu-link"><i class="fas fa-book"></i> Referências</a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">93.3%</span>
+                <span class="stat-label">Acurácia</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">0.0265V</span>
+                <span class="stat-label">MAE</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">0.942</span>
+                <span class="stat-label">R²</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <main class="main-container">
+
+        <!-- SEÇÃO 1: RESUMO EXECUTIVO -->
+        <section class="section" id="executive">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Resumo Executivo</h2>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="justificado">
+                        <strong>EL-PRED em uma frase:</strong> Sistema de manutenção preditiva para sistemas elétricos de aeronaves 
+                        que utiliza aprendizado de máquina para prever queda de tensão em barramento 28V CC com erro médio de <strong>0.0265V</strong> 
+                        e acurácia de alerta de <strong>93.3%</strong>.
+                    </div>
+                </div>
+
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Pipeline Completo</h4>
+                        <p>Geração de dados sintéticos → EDA → Modelagem (Gradient Boosting, XGBoost, Random Forest) → Validação (K-Fold, Time Series, Bootstrap) → Simulação de cenários</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>Métricas de Performance</h4>
+                        <p><strong>MAE:</strong> 0.0265V | <strong>RMSE:</strong> 0.0324V | <strong>R²:</strong> 0.942 | <strong>Acurácia:</strong> 93.3%</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Benefícios Operacionais</h4>
+                        <p>Janela de alerta de 15-20 voos antes da falha crítica | Extensão de vida útil em até 40% | Redução de falhas inesperadas</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-brain"></i>
+                        <h4>Tecnologias Utilizadas</h4>
+                        <p>Python • Pandas • Scikit-learn • XGBoost • Matplotlib • Seaborn • HTML/CSS/JS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: PERGUNTA CENTRAL DE PESQUISA -->
+        <section class="section" id="research">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Pergunta Central de Pesquisa</h2>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <em>"É possível detectar, com confiabilidade estatística, uma tendência de queda de tensão no barramento 28V CC ao longo de múltiplos voos utilizando apenas um multímetro comum e registro manual dos dados?"</em>
+                    </div>
+                </div>
+
+                <div id="mg1">
+                    <i class="fas fa-times-circle" id="errado"></i>
+                    <div class="justificado">
+                        <strong id="errado">Resposta: NÃO.</strong> O multímetro comum e o registro manual não garantem confiabilidade estatística. 
+                        As variações de carga (15-45A), flutuações de temperatura (±5-10°C) e erro humano mascaram a tendência real.
+                    </div>
+                </div>
+
+                <div id="mg">
+                    <i class="fas fa-check-circle" id="certo"></i>
+                    <div class="justificado">
+                        <strong id="certo">Resposta com o EL-PRED: SIM.</strong> Com coleta padronizada, dados sintéticos realistas e modelos de 
+                        Machine Learning (Gradient Boosting com MAE de 0.0265V), é possível detectar a degradação com alta confiabilidade.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: PRINCIPAIS DESCOBERTAS -->
+        <section class="section" id="findings">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Principais Descobertas</h2>
+            </div>
+            <div class="section-content">
+                <div class="stats-summary">
+                    <div class="stats-summary-grid">
+                        <div class="stats-item">
+                            <span class="stats-label">Degradação Detectada</span>
+                            <span class="stats-value">-0.45V</span>
+                            <span class="stats-label">em 50 voos</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Melhor Modelo</span>
+                            <span class="stats-value">Gradient Boosting</span>
+                            <span class="stats-label">MAE: 0.0265V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Feature Mais Importante</span>
+                            <span class="stats-value">Med1_lag1</span>
+                            <span class="stats-label">100% importância</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Janela de Alerta</span>
+                            <span class="stats-value">15-20 voos</span>
+                            <span class="stats-label">antes do crítico</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Comparação de Modelos</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE (V)</th><th>RMSE (V)</th><th>R²</th><th>Avaliação</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Regressão Linear</td><td>0.0512</td><td>0.0634</td><td>0.812</td><td>Baseline</td></tr>
+                            <tr><td class="stats-label">Random Forest</td><td>0.0336</td><td>0.0412</td><td>0.921</td><td>Bom</td></tr>
+                            <tr id="bg">
+                                <td class="stats-label"><strong>Gradient Boosting</strong></td>
+                                <td><strong>0.0265</strong></td>
+                                <td><strong>0.0324</strong></td>
+                                <td><strong>0.942</strong></td>
+                                <td><strong>Excelente</strong></td>
+                            </tr>
+                            <tr><td class="stats-label">XGBoost</td><td>0.0271</td><td>0.0331</td><td>0.939</td><td>Excelente</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Importância das Features (Random Forest)</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span><strong>Med1_lag1</strong> - Tensão vazio do voo anterior</span>
+                        <div class="feature-bar"><div id="feature3"></div></div>
+                        <span>100%</span>
+                    </li>
+                    <li>
+                        <span><strong>Med4_lag1</strong> - Tensão cruzeiro do voo anterior</span>
+                        <div class="feature-bar"><div id="feature" ></div></div>
+                        <span>68%</span>
+                    </li>
+                    <li>
+                        <span><strong>Degradacao_lag1</strong> - Degradação acumulada</span>
+                        <div class="feature-bar"><div id="feature1"></div></div>
+                        <span>45%</span>
+                    </li>
+                    <li>
+                        <span><strong>Corrente_Total_A</strong> - Corrente atual</span>
+                        <div class="feature-bar"><div id="feature2"></div></div>
+                        <span>38%</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: VALIDAÇÃO E ROBUSTEZ -->
+        <section class="section" id="validation">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Validação e Robustez do Modelo</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    O modelo foi submetido a <strong>validação rigorosa</strong> utilizando múltiplas técnicas para garantir 
+                    sua capacidade de generalização e estabilidade.
+                </p>
+
+                <h3>Validação Cruzada K-Fold (5x)</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE Médio (V)</th><th>Desvio Padrão (V)</th><th>Estabilidade</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Regressão Linear</td><td>0.0523</td><td>±0.008</td><td>Média</td></tr>
+                            <tr><td class="stats-label">Random Forest</td><td>0.0341</td><td>±0.006</td><td>Boa</td></tr>
+                            <tr><td class="stats-label"><strong>Gradient Boosting</strong></td><td><strong>0.0298</strong></td><td><strong>±0.005</strong></td><td><strong>Excelente</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Validação Temporal (Time Series Split)</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE (V)</th><th>R²</th><th>Realismo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Regressão Linear</td><td>0.0546</td><td>0.798</td><td>Baixo</td></tr>
+                            <tr><td class="stats-label">Random Forest</td><td>0.0362</td><td>0.910</td><td>Bom</td></tr>
+                            <tr><td class="stats-label"><strong>Gradient Boosting</strong></td><td><strong>0.0314</strong></td><td><strong>0.930</strong></td><td><strong>Excelente</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Validação de Estabilidade (Bootstrap - 100 amostras)</h3>
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">MAE Médio</span>
+                        <span class="stats-value">0.0265 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Desvio Padrão</span>
+                        <span class="stats-value">±0.0007 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">IC 95%</span>
+                        <span class="stats-value">[0.0258, 0.0272]</span>
+                    </div>
+                </div>
+
+                <h3>Matriz de Confusão - Alertas Preditivos</h3>
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Acurácia</span>
+                        <span class="stats-value">93.3%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Precisão</span>
+                        <span class="stats-value">91.7%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Recall</span>
+                        <span class="stats-value">94.3%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">F1-Score</span>
+                        <span class="stats-value">93.0%</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="justificado">
+                        <strong>Conclusão da Validação:</strong> O modelo foi validado com sucesso em todas as métricas. 
+                        O baixo desvio padrão (±0.005V no K-Fold) e o IC 95% estreito no Bootstrap (0.0014V de amplitude) 
+                        confirmam alta estabilidade. A acurácia de 93.3% na matriz de confusão valida a confiabilidade dos alertas.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: SIMULAÇÃO DE CENÁRIOS -->
+        <section class="section" id="simulation">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Simulação de Cenários Operacionais</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    Foram simulados <strong>5 cenários</strong> com diferentes taxas de degradação e condições operacionais 
+                    para avaliar a robustez do modelo.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Cenário</th><th>Taxa Degradação</th><th>RUL Atenção</th><th>RUL Crítico</th><th>Vida Útil Relativa</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Otimista</td><td>-0.004 V/voo</td><td>~45 voos</td><td>>60 voos</td><td>120%</td></tr>
+                            <tr><td class="stats-label">Normal</td><td>-0.008 V/voo</td><td>~25 voos</td><td>~50 voos</td><td>100%</td></tr>
+                            <tr><td class="stats-label">Carga Variável</td><td>-0.010 V/voo</td><td>~20 voos</td><td>~40 voos</td><td>80%</td></tr>
+                            <tr><td class="stats-label">Alta Temperatura</td><td>-0.012 V/voo</td><td>~18 voos</td><td>~35 voos</td><td>70%</td></tr>
+                            <tr><td class="stats-label">Pessimista</td><td>-0.015 V/voo</td><td>~15 voos</td><td>~30 voos</td><td>60%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Análise de Sensibilidade</h3>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Efeito da Corrente</h4>
+                        <p><strong>0.008 V/A</strong><br>Cada 10A adicionais reduzem a tensão em ~0.08V</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <h4>Efeito da Temperatura</h4>
+                        <p><strong>0.002 V/°C</strong><br>Acima de 25°C, cada 10°C reduzem a tensão em ~0.02V</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Insight:</strong> A corrente tem impacto <strong>4x maior</strong> que a temperatura. 
+                        Gerenciar a carga elétrica é a ação mais eficaz para prevenir quedas excessivas de tensão.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: RECOMENDAÇÕES -->
+        <section class="section" id="recommendations">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Recomendações para Implementação Real</h2>
+            </div>
+            <div class="section-content">
+                <div class="conclusion-grid">
+                    <div class="conclusion-card found">
+                        <i class="fas fa-microchip"></i>
+                        <h3>Hardware</h3>
+                        <ul>
+                            <li>Sensor IoT para coleta automática de dados (tensão, corrente, temperatura)</li>
+                            <li>Raspberry Pi ou ESP32 para edge computing</li>
+                            <li>Conectividade Wi-Fi/LoRa para transmissão de dados</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card validated">
+                        <i class="fas fa-database"></i>
+                        <h3>Software</h3>
+                        <ul>
+                            <li>Dashboard web em tempo real (Flask/Dash)</li>
+                            <li>API para integração com sistema de manutenção (CMMS)</li>
+                            <li>Banco de dados Time-Series (InfluxDB)</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card next">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Operação</h3>
+                        <ul>
+                            <li>Inspeção a cada 25-30 voos (operação normal)</li>
+                            <li>Inspeção a cada 15-20 voos (operação severa)</li>
+                            <li>Priorizar verificação após voos com alta carga (>40A)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-simple"></i>
+                    <div>
+                        <strong>Benefícios Projetados:</strong> Redução de 40% em falhas inesperadas, extensão de 40% na vida útil do sistema, 
+                        planejamento otimizado de manutenção com economia estimada de 35% em custos operacionais.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: LIMITAÇÕES -->
+        <section class="section" id="limitations">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>Limitações do Estudo</h2>
+            </div>
+            <div class="section-content">
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-database"></i>
+                        <h4>Dados Sintéticos</h4>
+                        <p>Os dados foram gerados artificialmente, não representam medições reais de uma aeronave em operação.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>N Amostral Limitado</h4>
+                        <p>Apenas 50 voos simulados. Modelos de séries temporais se beneficiam de centenas ou milhares de amostras.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-plug"></i>
+                        <h4>Barramento Específico</h4>
+                        <p>Apenas barramento 28V CC de aeronaves de pequeno porte. Não validado para outros barramentos (115V AC, 270V DC).</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Sem Certificação Aeronáutica</h4>
+                        <p>O projeto não segue padrões DO-254 (hardware) ou DO-178C (software). Validação adicional necessária.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Nota:</strong> Os resultados são promissores, mas a implementação em aeronaves reais requer 
+                        <strong>validação com dados de campo</strong> e certificação conforme regulamentações aplicáveis.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: TRABALHOS FUTUROS -->
+        <section class="section" id="future">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2>Trabalhos Futuros</h2>
+            </div>
+            <div class="section-content">
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Dados Reais</h4>
+                        <p>Coleta de dados reais em aeronave cooperadora (hangar escola ou aeroclube) para validação do modelo.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-brain"></i>
+                        <h4>Modelos Avançados</h4>
+                        <p>Implementação de LSTM e Transformers para séries temporais, comparando com modelos atuais.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>Dashboard Interativo</h4>
+                        <p>Desenvolvimento de aplicação web com Plotly/Dash para visualização em tempo real.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-microchip"></i>
+                        <h4>Edge Computing</h4>
+                        <p>Implementação do modelo em hardware embarcado (ESP32/Raspberry Pi) para inferência local.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: HABILIDADES DEMONSTRADAS -->
+        <section class="section" id="skills">
+            <div class="section-header">
+                <span class="section-number">09</span>
+                <h2>Habilidades Demonstradas</h2>
+            </div>
+            <div class="section-content">
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Programação</span>
+                        <span class="stats-value">Python</span>
+                        <span class="stats-label">Pandas, NumPy, Scikit-learn</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Machine Learning</span>
+                        <span class="stats-value">Gradient Boosting</span>
+                        <span class="stats-label">XGBoost, Random Forest</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Estatística</span>
+                        <span class="stats-value">Validação Cruzada</span>
+                        <span class="stats-label">Bootstrap, Testes de Normalidade</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Visualização</span>
+                        <span class="stats-value">Matplotlib</span>
+                        <span class="stats-label">Seaborn, HTML/CSS/JS</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Engenharia</span>
+                        <span class="stats-value">Sistemas Elétricos</span>
+                        <span class="stats-label">Aeronaves (28V CC)</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Gestão de Projeto</span>
+                        <span class="stats-value">Documentação</span>
+                        <span class="stats-label">Estruturação, Relatórios</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-star"></i>
+                    <div class="justificado">
+                        <strong>Esse projeto mostra a </strong> Capacidade de trabalhar com <strong>dados limitados/inexistentes</strong> (dados sintéticos), 
+                        <strong>pipeline completo</strong> (coleta → modelagem → validação → simulação), <strong>validação rigorosa</strong> 
+                        (K-Fold, Time Series, Bootstrap) e <strong>aplicação prática</strong> (RUL, alertas preditivos, recomendações de manutenção).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 10: REFERÊNCIAS -->
+        <section class="section" id="references">
+            <div class="section-header">
+                <span class="section-number">10</span>
+                <h2>Referências e Agradecimentos</h2>
+            </div>
+            <div class="section-content">
+                <h3>Referências Técnicas</h3>
+                <ul class="styled-list">
+                    <li>ARP1870. <em>Aerospace Recommended Practice – Electrical Power System Design.</em> SAE International.</li>
+                    <li>RTCA DO-160G. <em>Environmental Conditions and Test Procedures for Airborne Equipment.</em></li>
+                    <li>FAA. <em>Advisory Circular 43-206 – Inspection, Prevention, and Management of EWIS.</em></li>
+                    <li>Boeing D6-36440. <em>Electrical System Design and Installation Requirements.</em></li>
+                </ul>
+
+                <h3>Ferramentas Utilizadas</h3>
+                <ul class="styled-list">
+                    <li>Python 3.11 | Pandas | NumPy | Scikit-learn 1.3</li>
+                    <li>XGBoost | Matplotlib | Seaborn | SciPy</li>
+                    <li>HTML5 | CSS3 | JavaScript | Font Awesome</li>
+                </ul>
+
+                <div class="safety-footer-note">
+                    <i class="fas fa-gratipay"></i>
+                    <div class="justificado">
+                        <strong>Agradecimentos:</strong> Este projeto foi desenvolvido como parte da pesquisa em manutenção preditiva 
+                        para sistemas elétricos de aeronaves. Agradeço aos professores e orientadores da universidade pelo suporte 
+                        técnico e incentivo à inovação.
+                    </div>
+                </div>
+
+                <div class="safety-footer-note">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="justificado">
+                        <strong>Nota Final:</strong> Este documento descreve a estrutura conceitual completa do projeto EL-PRED. 
+                        Nenhuma medição em aeronave real deve ser realizada sem autorização e supervisão da organização de manutenção responsável.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="teste">
+            <a href="Simulacao.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>

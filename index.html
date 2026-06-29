@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Análise Preditiva de Queda de Tensão e Corrente</title>
+    <link rel="stylesheet" href="CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub"> Análise Preditiva: "Queda de Tensão e Corrente"</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE CONTROLE ==================== -->
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MENU LATERAL ==================== -->
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button id="closeMenuBtn" type="button" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#introduction" class="menu-link">
+                <i class="fas fa-info-circle"></i> Introdução
+            </a>
+            <a href="#scope" class="menu-link">
+                <i class="fas fa-crosshairs"></i> Escopo
+            </a>
+            <a href="#protocol" class="menu-link">
+                <i class="fas fa-clipboard-list"></i> Protocolo
+            </a>
+            <a href="#parameters" class="menu-link">
+                <i class="fas fa-tachometer-alt"></i> Parâmetros
+            </a>
+            <a href="#moments" class="menu-link">
+                <i class="fas fa-clock"></i> Momentos
+            </a>
+            <a href="#safety" class="menu-link">
+                <i class="fas fa-shield-alt"></i> Segurança
+            </a>
+            <a href="#references" class="menu-link">
+                <i class="fas fa-book"></i> Referências
+            </a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">28V</span>
+                <span class="stat-label">Barramento</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">DC</span>
+                <span class="stat-label">Corrente</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">50</span>
+                <span class="stat-label">Voos</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== OVERLAY PARA FECHAR MENU ==================== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-container">
+
+        <!-- ==================== SEÇÃO: INTRODUÇÃO ==================== -->
+        <section class="section" id="introduction">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Introdução</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A manutenção corretiva e a manutenção periódica são as práticas predominantes na aviação para sistemas
+                    elétricos. O técnico aviônico, em sua rotina, realiza medições pontuais de tensão, resistência e corrente
+                    utilizando multímetros e megôhmetros. Contudo, a degradação progressiva de componentes elétricos como
+                    conectores, cabos e contatores não é visível entre as inspeções programadas. Falhas como queda excessiva
+                    de tensão ou elevação de corrente são frequentemente detectadas apenas no momento em que um disjuntor abre
+                    ou o sistema Built-In Test (BITE) emite um alerta.
+                </p>
+                <p class="paragrafo">
+                    O projeto EL-PRED propõe a aplicação dos conceitos de manutenção preditiva – amplamente utilizados para
+                    análise de vibração e EGT (Exhaust Gas Temperature) em motores – aos sistemas elétricos. A hipótese central
+                    é que variações progressivas e mensuráveis na tensão e corrente de barramentos precedem falhas significativas,
+                    permitindo intervenção programada.
+                </p>
+                <p class="paragrafo">
+                    Esta página detalha os passos fundamentais para a viabilização do projeto, sem adentrar em
+                    implementação prática ou desenvolvimento de software.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: ESCOPO ==================== -->
+        <section class="section" id="scope">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Definição do Escopo e Pergunta Central</h2>
+            </div>
+            <div class="section-content">
+                <h3>2.1 Escopo Inicial</h3>
+                <p class="paragrafo">Devido à complexidade e aos custos associados à instrumentação de aeronaves de grande porte, optou-se por
+                iniciar o projeto em um barramento 28V CC de aeronave de pequeno porte (hangar escola ou aeroclube). Este escopo
+                apresenta as seguintes vantagens:</p>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Segurança</h4>
+                        <p>Tensão mais baixa (28V) reduz riscos elétricos durante medições manuais.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-plane"></i>
+                        <h4>Acessibilidade</h4>
+                        <p>Barramento presente em praticamente todas as aeronaves.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-tools"></i>
+                        <h4>Instrumentação simples</h4>
+                        <p>Multímetros comuns e alicates amperímetros DC são suficientes.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Relevância prática</h4>
+                        <p>Queda de tensão em barramento 28V CC afeta diretamente aviônicos, iluminação e sistemas de emergência.</p>
+                    </div>
+                </div>
+
+                <h3>2.2 Pergunta Central de Pesquisa</h3>
+                <p>A pergunta que orienta todo o projeto é formulada nos seguintes termos:</p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <em class="paragrafo">"É possível detectar, com confiabilidade estatística, uma tendência de queda de tensão no barramento 28V CC ao longo de múltiplos voos utilizando apenas um multímetro comum e registro manual dos dados, considerando as variações inerentes de carga, temperatura e erro humano?"</em>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="paragrafo">
+                        <strong>Não.</strong> O multímetro comum e o registro manual não garantem confiabilidade estatística para detectar tendências sutis de degradação. As variações de carga elétrica entre voos (ativação de faróis, bombas, aviônicos), flutuações de temperatura ambiente e o inevitável erro humano na anotação e no posicionamento das pontas de prova mascaram a tendência real de queda de tensão. Uma degradação progressiva de, por exemplo, 28,1V para 27,7V ao longo de meses pode ser facilmente confundida com uma simples variação de carga ou leitura. Por isso, o projeto EL-PRED se justifica: para desenvolver um método automatizado, padronizado e com registro contínuo que isole essas variáveis e permita detecção preditiva confiável antes da falha crítica.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: PROTOCOLO ==================== -->
+        <section class="section" id="protocol">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Protocolo de Medição – Como Coletar os Dados</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">O Protocolo de Medição estabelece os procedimentos operacionais padrão para a coleta de dados. O protocolo é projetado
+                para ser executado com instrumentos comuns e com custo financeiro zero (aproveitando equipamentos já disponíveis
+                no hangar).</p>
+                
+                <h3 id="paramsTitle">3.1 Parâmetros e Instrumentos</h3>
+                <p class="paragrafo">As medições devem seguir o especificado no Quadro 1.</p>
+                <h4>Quadro 1 – Parâmetros, instrumentos e unidades</h4>
+                <div class="table-wrapper">
+                    <table class="data-table" id="tableParams">
+                        <thead>
+                            <tr><th>Ordem</th><th>Medição</th><th>Instrumento</th><th>Unidade</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Tensão do barramento (bateria principal)</td><td>Multímetro digital (escala DC 200V ou 20V)</td><td>Volts (V)</td></tr>
+                            <tr><td>2</td><td>Tensão em carga crítica (ex: aviônico principal)</td><td>Multímetro digital</td><td>Volts (V)</td></tr>
+                            <tr><td>3</td><td>Corrente total (se possível)</td><td>Alicate amperímetro DC</td><td>Ampères (A)</td></tr>
+                            <tr><td>4</td><td>Temperatura ambiente</td><td>Termômetro digital</td><td>Graus Celsius (°C)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="momentsTitle">3.2 Momentos de Medição</h3>
+                <p class="paragrafo">Para capturar a variação dinâmica da tensão, as medições devem ser realizadas em cinco momentos distintos
+                durante cada voo ou ciclo de operação, conforme detalhado no Quadro 2.</p>
+                <h4>Quadro 2 – Momentos de medição</h4>
+                <div class="table-wrapper">
+                    <table class="data-table" id="tableMoments">
+                        <thead><tr><th>Momento</th><th>Descrição</th><th>O que registrar</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Antes da primeira partida do dia</td><td>Tensão a vazio (bateria descansada)</td></tr>
+                            <tr><td>2</td><td>Após ligar o barramento (sem cargas grandes)</td><td>Tensão nominal</td></tr>
+                            <tr><td>3</td><td>Durante partida da APU ou motor</td><td>Queda momentânea – menor valor observado</td></tr>
+                            <tr><td>4</td><td>Em cruzeiro (se houver acesso)</td><td>Tensão estável em regime</td></tr>
+                            <tr><td>5</td><td>Após o pouso, antes de desligar tudo</td><td>Tensão final</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="recordTitle">3.3 Registro de Dados (Planilha de Papel)</h3>
+                <p class="paragrafo">O registro deve ser manual, utilizando uma planilha impressa. O cabeçalho da planilha é apresentado no Quadro 3.
+                Recomenda-se o uso de papel reciclado para alinhamento com o princípio de custo zero.</p>
+                <h4>Quadro 3 – Cabeçalho da planilha de registro</h4>
+                <div class="table-wrapper">
+                    <table class="data-table" id="tableHeaderForm">
+                        <thead>
+                            <tr>
+                                <th>Data</th><th>Voo nº</th><th>Medição 1 (vazio)</th><th>Medição 2 (barramento ligado)</th>
+                                <th>Medição 3 (partida)</th><th>Medição 4 (cruzeiro)</th><th>Medição 5 (pós-pouso)</th>
+                                <th>Corrente total</th><th>Temperatura (°C)</th><th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>______</td><td>______</td><td>______ V</td><td>______ V</td><td>______ V</td>
+                                <td>______ V</td><td>______ V</td><td>______ A</td><td>______ °C</td><td>______</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="durationTitle">3.4 Duração da Coleta</h3>
+                <ul class="styled-list" >
+                    <li><strong>Mínimo aceitável:</strong> 20 voos ou 2 semanas de operação.</li>
+                    <li><strong>Recomendado:</strong> 50 voos ou 1 mês de operação.</li>
+                </ul>
+                <p class="paragrafo">Coletas com menos de 20 voos não permitem separar variações aleatórias de degradação progressiva.</p>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: SEGURANÇA ==================== -->
+        <section class="section" id="safety">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Medidas de Segurança</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">A segurança é um aspecto crítico. O Quadro 4 lista os cuidados obrigatórios durante as medições.</p>
+                <h4>Quadro 4 – Cuidados de segurança</h4>
+                <div class="table-wrapper">
+                    <table class="data-table" id="tableSafety">
+                        <thead><tr><th>Cuidado</th><th>Justificativa</th></tr></thead>
+                        <tbody>
+                            <tr><td>Multímetro na escala correta (DC 200V ou 20V)</td><td>Evita leitura errada ou dano ao instrumento</td></tr>
+                            <tr><td>Pontas de prova em perfeito estado, sem danos</td><td>Evita curto-circuito acidental entre pinos do conector</td></tr>
+                            <tr><td>Medir apenas em pontos autorizados pelo manual de manutenção</td><td>Não violar procedimentos da aeronave</td></tr>
+                            <tr><td>Registrar condições ambientais (chuva, umidade alta)</td><td>Umidade reduz a resistência de isolamento e afeta as medições</td></tr>
+                            <tr><td>Nunca realizar medições sozinho (sempre com supervisão)</td><td>Garantir resposta rápida em caso de incidente</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: REFERÊNCIAS ==================== -->
+        <section class="section" id="references">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Referências</h2>
+            </div>
+            <div class="section-content">
+                <p id="ref1" class="paragrafo">ARP1870. <em>Aerospace Recommended Practice – Electrical Power System Design.</em> SAE International.</p>
+                <p id="ref2" class="paragrafo">RTCA DO-160G. <em>Environmental Conditions and Test Procedures for Airborne Equipment.</em> Radio Technical Commission for Aeronautics.</p>
+                <p id="ref3" class="paragrafo">FAA. <em>Advisory Circular 43-206 – Inspection, Prevention, and Management of Electrical Wiring Interconnection Systems (EWIS).</em></p>
+                <p id="ref4" class="paragrafo">Boeing D6-36440. <em>Electrical System Design and Installation Requirements.</em> Boeing Commercial Airplanes.</p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="paragrafo">
+                        <strong>Nota:</strong> Este documento descreve a estrutura conceitual dos Passos iniciais do projeto EL-PRED.
+                        Nenhuma medição em aeronave real deve ser realizada sem autorização e supervisão da organização de manutenção responsável.
+                    </div>
+                </div>
+
+                <div id="teste">
+                    <a href="HTML/Sintetico.html" class="control-btn" id="nextStepLink">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Próximo</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="CSS/Analise.js"></script>
+</body>
+</html>

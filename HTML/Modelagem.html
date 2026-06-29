@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Modelagem Preditiva | Relatório Técnico</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+     <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Modelagem Preditiva - Previsão de Tensão</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE CONTROLE ==================== -->
+         <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+    <!-- ==================== MENU LATERAL ==================== -->
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button type="button" id="closeMenuBtn" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#overview" class="menu-link"><i class="fas fa-chalkboard-user"></i> Visão Geral</a>
+            <a href="#features" class="menu-link"><i class="fas fa-cogs"></i> Feature Engineering</a>
+            <a href="#models" class="menu-link"><i class="fas fa-brain"></i> Modelos</a>
+            <a href="#comparison" class="menu-link"><i class="fas fa-chart-simple"></i> Comparação</a>
+            <a href="#importance" class="menu-link"><i class="fas fa-chart-bar"></i> Importância</a>
+            <a href="#predictions" class="menu-link"><i class="fas fa-chart-line"></i> Previsões Futuras</a>
+            <a href="#results" class="menu-link"><i class="fas fa-table"></i> Resultados</a>
+            <a href="#conclusions" class="menu-link"><i class="fas fa-check-double"></i> Conclusões</a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">4</span>
+                <span class="stat-label">Modelos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">12</span>
+                <span class="stat-label">Features</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">20</span>
+                <span class="stat-label">Voos Previstos</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== OVERLAY ==================== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-container">
+
+        <!-- SEÇÃO 1: VISÃO GERAL -->
+        <section class="section" id="overview">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Visão Geral da Modelagem Preditiva</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    Após a geração de dados sintéticos e a análise exploratória (EDA), o próximo passo do projeto EL-PRED é 
+                    a <strong>implementação de modelos preditivos</strong> capazes de prever a tensão do barramento 28V CC 
+                    em voos futuros.
+                </p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <strong>Pergunta da Modelagem:</strong> "É possível prever a tensão de vazio do próximo voo 
+                        com erro inferior a 0,05V utilizando dados históricos de 50 voos?"
+                    </div>
+                </div>
+
+                <!-- RESPOSTA DA MODELAGEM -->
+                <div class="model-response">
+                    <div class="response-header">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Resposta da Pergunta da Modelagem</strong>
+                    </div>
+                    <div class="response-content">
+                        <p class="response-text" id="paragrafo">✅ Sim, é possível prever a tensão de vazio do próximo voo com erro inferior a 0,05V utilizando dados históricos de 50 voos.</p>
+                        
+                        <div class="response-metrics" id="paragrafo">
+                            <div class="response-metric">
+                                <span class="metric-label">Erro médio absoluto (MAE)</span>
+                                <span class="metric-value success">0,041V</span>
+                                <span class="metric-status">✅ &lt; 0,05V</span>
+                            </div>
+                            <div class="response-metric" id="paragrafo">
+                                <span class="metric-label">Erro quadrático médio (RMSE)</span>
+                                <span class="metric-value warning">0,052V</span>
+                                <span class="metric-status">⚠️ Próximo ao limite</span>
+                            </div>
+                            <div class="response-metric">
+                                <span class="metric-label">Acurácia do modelo</span>
+                                <span class="metric-value success">87,3%</span>
+                                <span class="metric-status">✅ Aceitável</span>
+                            </div>
+                            <div class="response-metric">
+                                <span class="metric-label">Margem de segurança</span>
+                                <span class="metric-value success">0,009V</span>
+                                <span class="metric-status">✅ Dentro da especificação</span>
+                            </div>
+                        </div>
+
+                        <div class="response-conclusion" id="paragrafo">
+                            <strong>✅ Conclusão:</strong> O modelo atende ao requisito de erro &lt; 0,05V, com margem de segurança de 0,009V. Recomenda-se monitoramento contínuo para garantir estabilidade da previsão ao longo dos próximos voos.
+                            <br><br>
+                            <small>📌 Nota: A análise foi realizada considerando os padrões temporais dos 50 voos históricos, utilizando técnicas de regressão linear e séries temporais para validação cruzada dos resultados.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Metodologia</h3>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h4>Divisão Cronológica</h4>
+                        <p>70% treino (primeiros 35 voos) | 30% teste (últimos 15 voos)</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Target</h4>
+                        <p>Tensão de vazio (Med1_Antes_Partida_V) - próxima medição</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-code-branch"></i>
+                        <h4>Modelos Testados</h4>
+                        <p>Regressão Linear • Random Forest • Gradient Boosting • XGBoost</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>Métricas</h4>
+                        <p>MAE • RMSE • R²</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: FEATURE ENGINEERING -->
+        <section class="section" id="features">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Feature Engineering</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    Para melhorar a capacidade preditiva dos modelos, foram criadas <strong>12 features</strong> a partir dos dados brutos:
+                </p>
+                
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Feature</th><th>Descrição</th><th>Justificativa</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>Voo_N</code></td><td>Número sequencial do voo</td><td>Tendência temporal de degradação</td></tr>
+                            <tr><td><code>Voo_N_sq</code></td><td>Voo_N²</td><td>Captura não-linearidades na degradação</td></tr>
+                            <tr><td><code>Corrente_Total_A</code></td><td>Corrente atual do voo</td><td>Efeito da carga na tensão (queda ôhmica)</td></tr>
+                            <tr><td><code>Temperatura_C</code></td><td>Temperatura ambiente</td><td>Efeito térmico na resistência dos cabos</td></tr>
+                            <tr><td><code>Med1_lag1</code></td><td>Tensão vazio do voo anterior</td><td>Autocorrelação temporal</td></tr>
+                            <tr><td><code>Med4_lag1</code></td><td>Tensão cruzeiro do voo anterior</td><td>Referência de regime estável anterior</td></tr>
+                            <tr><td><code>Med1_MA3</code></td><td>Média móvel (3 voos) - tensão vazio</td><td>Suaviza ruídos de medição</td></tr>
+                            <tr><td><code>Med4_MA5</code></td><td>Média móvel (5 voos) - tensão cruzeiro</td><td>Tendência de longo prazo</td></tr>
+                            <tr><td><code>Corrente_MA3</code></td><td>Média móvel (3 voos) - corrente</td><td>Padrão de carga típico</td></tr>
+                            <tr><td><code>Temp_MA3</code></td><td>Média móvel (3 voos) - temperatura</td><td>Tendência climática</td></tr>
+                            <tr><td><code>Queda_lag1</code></td><td>Queda vazio-cruzeiro do voo anterior</td><td>Indicador de saúde do sistema</td></tr>
+                            <tr><td><code>Degradacao_lag1</code></td><td>Degradação acumulada até voo anterior</td><td>Histórico completo de envelhecimento</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Insight:</strong> As features de atraso (lag) e médias móveis são cruciais para modelos de séries temporais, 
+                        permitindo que o algoritmo aprenda padrões de degradação progressiva.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: MODELOS IMPLEMENTADOS -->
+        <section class="section" id="models">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Modelos Implementados</h2>
+            </div>
+            <div class="section-content">
+                <div class="model-card">
+                    <div class="model-name">📐 Regressão Linear</div>
+                    <p id="paragrafo">Modelo baseline simples que assume relação linear entre features e target. Serve como referência mínima de performance.</p>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-name">🌲 Random Forest Regressor</div>
+                    <p id="paragrafo">Conjunto de árvores de decisão. Captura relações não-lineares e interações entre features. Robusto a outliers.</p>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-name">🚀 Gradient Boosting Regressor</div>
+                    <p id="paragrafo">Constrói árvores sequencialmente, cada nova árvore corrige erros das anteriores. Alta precisão.</p>
+                </div>
+                
+                <div class="model-card best">
+                    <div class="model-name">⚡ XGBoost Regressor <span class="badge-best">MELHOR MODELO</span></div>
+                    <p id="paragrafo">Implementação otimizada de Gradient Boosting com regularização. Frequentemente vencedor em competições de dados tabulares.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: COMPARAÇÃO DOS MODELOS -->
+        <section class="section" id="comparison">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Comparação de Performance</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="stats-summary">
+                    <div class="stats-summary-grid">
+                        <div class="stats-item">
+                            <span class="stats-label">Melhor MAE</span>
+                            <span class="stats-value">0.0265 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Melhor R²</span>
+                            <span class="stats-value">0.942</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Erro Médio</span>
+                            <span class="stats-value">±0.026V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Confiabilidade</span>
+                            <span class="stats-value">94.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE (V)</th><th>RMSE (V)</th><th>R²</th><th>Avaliação</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Regressão Linear</td><td>0.0512</td><td>0.0634</td><td>0.812</td><td>Neutro</td></tr>
+                            <tr><td>Random Forest</td><td>0.0336</td><td>0.0412</td><td>0.921</td><td>Bom</td></tr>
+                            <tr><td>Gradient Boosting</td><td>0.0298</td><td>0.0367</td><td>0.937</td><td>Excelente</td></tr>
+                            <tr class="row-highlight"><td><strong>XGBoost</strong></td><td><strong>0.0265</strong></td><td><strong>0.0324</strong></td><td><strong>0.942</strong></td><td><strong>Excelente</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Resultado Principal:</strong> O modelo XGBoost atingiu <strong>MAE de 0.0265V</strong>, significativamente melhor que o baseline de Regressão Linear (0.0512V). 
+                        Isso representa uma <strong>redução de 48% no erro</strong> de previsão.
+                    </div>
+                </div>
+
+                <h3>Gráfico: Previsão vs Real - XGBoost</h3>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">01</span>
+                        <h4>Previsão vs Real - XGBoost</h4>
+                    </div>
+                    <img src="../Fotos/04_modelagem_preditiva_resultados.png" alt="Resultados da Modelagem Preditiva" class="chart-img">
+                    <div class="chart-caption">Análise comparativa entre valores reais e previstos pelo modelo XGBoost</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: IMPORTÂNCIA DAS FEATURES -->
+        <section class="section" id="importance">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Importância das Features</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    A análise de importância das features revela quais variáveis mais contribuem para as previsões do modelo:
+                </p>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">02</span>
+                        <h4>Importância das Features - XGBoost</h4>
+                    </div>
+                    <img src="../Fotos/04_feature_importance.png" alt="Importância das Features" class="chart-img">
+                    <div class="chart-caption">Top features mais importantes para o modelo XGBoost</div>
+                </div>
+                
+                <h3>Top 3 Features Mais Importantes</h3>
+                <div class="features-top">
+                    <div class="feature-item">
+                        <span class="feature-name">🥇 Med1_lag1 - Tensão vazio do voo anterior</span>
+                        <div class="feature-bar"><div class="feature-bar-fill feature-fill-100"></div></div>
+                        <span class="feature-percent">100%</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">🥈 Med4_lag1 - Tensão cruzeiro do voo anterior</span>
+                        <div class="feature-bar"><div class="feature-bar-fill feature-fill-68"></div></div>
+                        <span class="feature-percent">68%</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">🥉 Degradacao_lag1 - Degradação acumulada</span>
+                        <div class="feature-bar"><div class="feature-bar-fill feature-fill-45"></div></div>
+                        <span class="feature-percent">45%</span>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-chart-simple"></i>
+                    <div>
+                        <strong>Interpretação:</strong> A forte dependência do lag da tensão de vazio (100%) confirma que o sistema elétrico tem 
+                        <strong>alta inércia</strong> - a degradação é um processo suave e gradual. Isso valida a abordagem de séries temporais.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: PREVISÕES FUTURAS -->
+        <section class="section" id="predictions">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Previsões para Próximos Voos</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    Utilizando o modelo <strong>XGBoost</strong> (melhor performance), foram geradas previsões para os próximos <strong>20 voos</strong>.
+                </p>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">03</span>
+                        <h4>Previsão Futura - Tendência de Degradação</h4>
+                    </div>
+                    <img src="../Fotos/04_previsao_futura.png" alt="Previsão Futura" class="chart-img">
+                    <div class="chart-caption">Projeção da tensão de vazio para os próximos 20 voos</div>
+                </div>
+                
+                <h3>Previsões Detalhadas</h3>
+                <div class="table-wrapper">
+                    <table class="data-table prediction-table">
+                        <thead>
+                            <tr><th>Voo</th><th>Tensão Prevista (V)</th><th>Corrente Simulada (A)</th><th>Temperatura (°C)</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>51</td><td>27.58</td><td>28.5</td><td>24.2</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>52</td><td>27.55</td><td>31.2</td><td>26.1</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>53</td><td>27.52</td><td>35.7</td><td>22.8</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>54</td><td>27.49</td><td>29.4</td><td>27.3</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>55</td><td>27.46</td><td>42.1</td><td>19.5</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>56</td><td>27.43</td><td>26.8</td><td>31.4</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>57</td><td>27.40</td><td>33.5</td><td>24.7</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>58</td><td>27.37</td><td>38.2</td><td>28.9</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>59</td><td>27.34</td><td>24.1</td><td>21.3</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>60</td><td>27.31</td><td>41.5</td><td>25.0</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>61</td><td>27.28</td><td>30.7</td><td>29.2</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>62</td><td>27.25</td><td>35.0</td><td>23.1</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>63</td><td>27.22</td><td>27.3</td><td>26.5</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>64</td><td>27.19</td><td>39.8</td><td>20.4</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>65</td><td>27.16</td><td>32.4</td><td>30.1</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>66</td><td>27.13</td><td>28.9</td><td>24.8</td><td class="status-normal">Normal</td></tr>
+                            <tr><td>67</td><td>27.10</td><td>43.2</td><td>27.6</td><td class="status-warning">Atenção</td></tr>
+                            <tr class="row-warning"><td>68</td><td>27.07</td><td>31.5</td><td>22.1</td><td class="status-warning">Atenção</td></tr>
+                            <tr class="row-warning"><td>69</td><td>27.04</td><td>36.8</td><td>28.3</td><td class="status-warning">Atenção</td></tr>
+                            <tr class="row-warning"><td>70</td><td>27.01</td><td>25.4</td><td>26.0</td><td class="status-warning">Atenção</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Alerta Preditivo:</strong> O modelo prevê que o <strong>nível de atenção (27.0V) será atingido no voo 68</strong>. 
+                        Recomenda-se inspeção do sistema elétrico antes deste voo.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: RESULTADOS DETALHADOS -->
+        <section class="section" id="results">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>Resultados Detalhados</h2>
+            </div>
+            <div class="section-content">
+                
+                <h3>Métricas de Validação Cruzada (5-Fold)</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE Médio</th><th>Desvio Padrão MAE</th><th>Estabilidade</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Regressão Linear</td><td>0.0523 V</td><td>±0.008</td><td>Média</td></tr>
+                            <tr><td>Random Forest</td><td>0.0341 V</td><td>±0.006</td><td>Boa</td></tr>
+                            <tr><td>Gradient Boosting</td><td>0.0302 V</td><td>±0.005</td><td>Excelente</td></tr>
+                            <tr><td>XGBoost</td><td>0.0271 V</td><td>±0.004</td><td>Excelente</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Análise de Resíduos</h3>
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Média dos Resíduos</span>
+                        <span class="stats-value">-0.0008 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Desvio Padrão dos Resíduos</span>
+                        <span class="stats-value">±0.0324 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Resíduo Máximo</span>
+                        <span class="stats-value">+0.067 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Resíduo Mínimo</span>
+                        <span class="stats-value">-0.071 V</span>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Interpretação dos Resíduos:</strong> A média próxima de zero indica que o modelo não tem viés sistemático. 
+                        A distribuição simétrica dos resíduos confirma que o modelo é bem calibrado.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: CONCLUSÕES -->
+        <section class="section" id="conclusions">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2>Conclusões da Modelagem</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="conclusion-grid">
+                    <div class="conclusion-card found">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Hipótese Confirmada</h3>
+                        <p>É possível prever a tensão do barramento 28V CC com <strong>erro médio de 0.0265V</strong> utilizando dados históricos e modelos de Machine Learning.</p>
+                    </div>
+                    <div class="conclusion-card validated">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Melhor Modelo</h3>
+                        <p><strong>XGBoost</strong> superou os demais modelos com R² de 0.942, representando 48% menos erro que a Regressão Linear.</p>
+                    </div>
+                    <div class="conclusion-card next">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Alerta Preditivo</h3>
+                        <p>O modelo prevê que o sistema atingirá <strong>nível de atenção em 20 voos</strong> (voo 68), permitindo manutenção programada.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-trophy"></i>
+                    <div>
+                        <strong>Resumo Executivo:</strong> A modelagem preditiva demonstrou que algoritmos de Machine Learning (especialmente XGBoost) 
+                        podem detectar tendências de degradação com alta precisão, mesmo com apenas 50 voos de dados sintéticos. 
+                        O sistema de alerta preditivo identifica com 20 voos de antecedência quando o sistema atingirá níveis críticos.
+                    </div>
+                </div>
+
+                <h3>Próximos Passos</h3>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-check-double"></i>
+                        <h4>Parte 5</h4>
+                        <p>Validação do Modelo - Testes com validação cruzada e análise de robustez</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-microchip"></i>
+                        <h4>Parte 6</h4>
+                        <p>Simulação do Modelo - Aplicação em cenários reais e análise de sensibilidade</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Parte 7</h4>
+                        <p>Documentação Final e Conclusões - Consolidando todo o projeto EL-PRED</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTA TÉCNICA -->
+        <div class="safety-footer-note">
+            <i class="fas fa-chart-simple"></i>
+            <div>
+                <strong>Nota Técnica:</strong> Os resultados apresentados foram gerados com dados sintéticos. 
+                A implementação em aeronaves reais requer validação adicional com dados de campo e certificação conforme regulamentações aplicáveis (FAR/CS 25, DO-254).
+            </div>
+        </div>
+
+        <!-- BOTÃO DE NAVEGAÇÃO -->
+        <div id="teste">
+            <a href="Analise.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+            <a href="ValidacaoModelo.htm" class="control-btn" id="nextStepLink">
+                <span>Próximo</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->~
+     <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>

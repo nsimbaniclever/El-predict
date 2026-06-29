@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Validação do Modelo | Relatório Técnico</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Validação e Robustez do Modelo Preditivo</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE CONTROLE ==================== -->
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MENU LATERAL ==================== -->
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button id="closeMenuBtn" type="button" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#overview" class="menu-link"><i class="fas fa-chalkboard-user"></i> Visão Geral</a>
+            <a href="#crossvalidation" class="menu-link"><i class="fas fa-layer-group"></i> Validação Cruzada</a>
+            <a href="#timeseries" class="menu-link"><i class="fas fa-chart-line"></i> Validação Temporal</a>
+            <a href="#overfitting" class="menu-link"><i class="fas fa-chart-line"></i> Overfitting</a>
+            <a href="#residuals" class="menu-link"><i class="fas fa-chart-bar"></i> Resíduos</a>
+            <a href="#alerts" class="menu-link"><i class="fas fa-bell"></i> Alertas Preditivos</a>
+            <a href="#stability" class="menu-link"><i class="fas fa-chart-simple"></i> Estabilidade</a>
+            <a href="#conclusions" class="menu-link"><i class="fas fa-check-double"></i> Conclusões</a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">5</span>
+                <span class="stat-label">Folds CV</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">100</span>
+                <span class="stat-label">Bootstrap</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">95%</span>
+                <span class="stat-label">Confiança</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== OVERLAY ==================== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-container">
+
+        <!-- SEÇÃO 1: VISÃO GERAL -->
+        <section class="section" id="overview">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Visão Geral da Validação</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A validação do modelo preditivo é uma etapa crítica para garantir que o modelo <strong>generaliza corretamente</strong> 
+                    para novos dados e não está apenas memorizando os padrões dos dados de treino.
+                </p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <strong>Pergunta da Validação:</strong> "O modelo mantém sua precisão quando exposto a novos dados 
+                        não vistos durante o treinamento?"
+                    </div>
+                </div>
+
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-layer-group"></i>
+                        <h4>K-Fold CV (5x)</h4>
+                        <p>Amostragem aleatória em 5 partições para avaliar estabilidade</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Time Series Split</h4>
+                        <p>Respeita a ordem cronológica dos voos (mais realista)</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>Bootstrap (100x)</h4>
+                        <p>Validação de estabilidade com amostragem com reposição</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-bell"></i>
+                        <h4>Matriz de Confusão</h4>
+                        <p>Avaliação da precisão dos alertas preditivos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: VALIDAÇÃO CRUZADA K-FOLD -->
+        <section class="section" id="crossvalidation">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Validação Cruzada K-Fold (5x)</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A validação cruzada K-Fold divide os dados em 5 partições (folds). Cada fold serve como conjunto de teste 
+                    enquanto os outros 4 são usados para treino. Isso gera 5 avaliações independentes.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE Médio (V)</th><th>Desvio Padrão (V)</th><th>R² Médio</th><th>Estabilidade</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Regressão Linear</td><td>0.0523</td><td>±0.008</td><td>0.812</td><td>Média</td></tr>
+                            <tr><td class="stats-label">Random Forest</td><td>0.0341</td><td>±0.006</td><td>0.921</td><td>Boa</td></tr>
+                            <tr><td class="stats-label">Gradient Boosting</td><td><strong>0.0298</strong></td><td>±0.005</td><td>0.937</td><td>Excelente</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Interpretação:</strong> O baixo desvio padrão (±0.005V para o Gradient Boosting) indica que o modelo 
+                        é <strong>estável</strong> e não depende excessivamente de uma partição específica dos dados.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: VALIDAÇÃO TEMPORAL -->
+        <section class="section" id="timeseries">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Validação Temporal (Time Series Split)</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    Diferente do K-Fold aleatório, a validação temporal respeita a <strong>ordem cronológica dos voos</strong>, 
+                    que é fundamental para séries temporais. Cada iteração usa dados passados para prever o futuro.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Modelo</th><th>MAE (V)</th><th>R²</th><th>RMSE (V)</th><th>Realismo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Regressão Linear</td><td>0.0546</td><td>0.798</td><td>0.0678</td><td>Baixo</td></tr>
+                            <tr><td class="stats-label">Random Forest</td><td>0.0362</td><td>0.910</td><td>0.0445</td><td>Bom</td></tr>
+                            <tr><td class="stats-label">Gradient Boosting</td><td><strong>0.0314</strong></td><td>0.930</td><td>0.0389</td><td>Excelente</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Resultado:</strong> O desempenho do modelo na validação temporal (MAE de 0.0314V) é muito próximo 
+                        do K-Fold (0.0298V), indicando que o modelo <strong>generaliza bem para dados futuros</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: ANÁLISE DE OVERFITTING -->
+        <section class="section" id="overfitting">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Análise de Overfitting</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    Overfitting ocorre quando o modelo memoriza os dados de treino mas falha em generalizar. 
+                    A diferença entre erro de treino e teste indica a presença de overfitting.
+                </p>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Treino MAE</span>
+                        <span class="stats-value">0.0234 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Teste MAE</span>
+                        <span class="stats-value">0.0265 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Diferença</span>
+                        <span class="stats-value">+13.2%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Status</span>
+                        <span class="stats-value">✅ Aceitável</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Critério de Aceitação:</strong> Diferença inferior a 20% entre treino e teste indica 
+                        <strong>ausência de overfitting significativo</strong>. O modelo apresenta gap de apenas 13.2%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: ANÁLISE DE RESÍDUOS -->
+        <section class="section" id="residuals">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Análise de Resíduos</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A análise dos resíduos (diferença entre valor real e previsto) verifica se o modelo tem 
+                    <strong>vieses sistemáticos</strong> e se os erros seguem distribuição normal.
+                </p>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Média dos Resíduos</span>
+                        <span class="stats-value">-0.0008 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Desvio Padrão</span>
+                        <span class="stats-value">±0.0324 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Shapiro-Wilk</span>
+                        <span class="stats-value">p = 0.183</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Normalidade</span>
+                        <span class="stats-value">✅ Confirmada</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-bar"></i>
+                    <div>
+                        <strong>Interpretação:</strong> A média dos resíduos próxima de zero indica que o modelo 
+                        <strong>não tem viés sistemático</strong>. O p-valor > 0.05 no teste de Shapiro-Wilk confirma 
+                        que os erros seguem distribuição normal.
+                    </div>
+                </div>
+
+                <img src="../Fotos/05_validacao_resultados.png" alt="Resultados da Validação" onerror="this.style.display='none'">
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: ALERTAS PREDITIVOS -->
+        <section class="section" id="alerts">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Matriz de Confusão para Alertas Preditivos</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    A matriz de confusão avalia a capacidade do modelo de <strong>emitir alertas corretos</strong> 
+                    quando o sistema se aproxima de níveis críticos.
+                </p>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Acurácia</span>
+                        <span class="stats-value">93.3%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Precisão</span>
+                        <span class="stats-value">91.7%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Recall</span>
+                        <span class="stats-value">94.3%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">F1-Score</span>
+                        <span class="stats-value">93.0%</span>
+                    </div>
+                </div>
+
+                <img src="../Fotos/05_matriz_confusao.png" alt="Matriz de Confusão" onerror="this.style.display='none'">
+
+                <div class="info-card">
+                    <i class="fas fa-bell"></i>
+                    <div>
+                        <strong>Conclusão dos Alertas:</strong> Com 93.3% de acurácia, o modelo é <strong>altamente confiável</strong> 
+                        para emitir alertas preditivos. Apenas 1 voo foi classificado incorretamente como crítico (falso positivo).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: ESTABILIDADE (BOOTSTRAP) -->
+        <section class="section" id="stability">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>Validação de Estabilidade (Bootstrap)</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    O método de Bootstrap realiza 100 amostragens com reposição para avaliar a <strong>estabilidade estatística</strong> 
+                    do modelo e calcular intervalos de confiança.
+                </p>
+
+                <div class="stability-interval">
+                    <i class="fas fa-chart-simple"></i>
+                    Intervalo de Confiança 95% do MAE<br>
+                    <strong>[0.0258 V — 0.0272 V]</strong>
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">MAE Médio (Bootstrap)</span>
+                        <span class="stats-value">0.0265 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Desvio Padrão</span>
+                        <span class="stats-value">±0.0007 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Amplitude IC 95%</span>
+                        <span class="stats-value">0.0014 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Estabilidade</span>
+                        <span class="stats-value">✅ Alta</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Interpretação:</strong> A pequena amplitude do intervalo de confiança (0.0014V) e o baixo desvio padrão 
+                        (±0.0007V) confirmam que o modelo é <strong>altamente estável</strong> e suas previsões são consistentes.
+                    </div>
+                </div>
+
+                <img src="..Fotos/05_curva_aprendizado.png" alt="Curva de Aprendizado" onerror="this.style.display='none'">
+            </div>
+        </section>
+        <!-- SEÇÃO 8: Graficos -->
+                 <section class="section" id="charts">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Visualizações Gráficas</h2>
+            </div>
+            
+            <div class="section-content">
+                <div class="charts-section">
+                    <p class="chart-description">Os 2 gráficos a seguir foram gerados a partir da Validação do Modelo Preditivo</p>
+                    
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">01</span>
+                                <h4>Resultado da Validação</h4>
+                            </div>
+                            <img src="../Fotos/05_validacao_resultados.png" alt="Evolução das Tensões" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">comparação de métodos de validação cruzada, Distribuição do MAE - Validação cruzada, Análise de Overfitting - Treino vs Teste e Distribuição dos resíduos, Shapiro-Wilk</p>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">03</span>
+                                <h4>Curva de aprendizado</h4>
+                            </div>
+                            <img src="../Fotos/05_curva_aprendizado.png" alt="Corrente total" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Como o modeelo foi aprendendo ao longo de tempo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: CONCLUSÕES -->
+        <section class="section" id="conclusions">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2>Conclusões da Validação</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="conclusion-grid">
+                    <div class="conclusion-card found">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>✅ Modelo Validado</h3>
+                        <p>O modelo <strong>Gradient Boosting</strong> passou em todos os testes de validação:<br>
+                        • K-Fold CV: MAE 0.0298V<br>
+                        • Time Series: MAE 0.0314V<br>
+                        • Bootstrap: IC 95% estável</p>
+                    </div>
+                    <div class="conclusion-card validated">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>✅ Sem Overfitting</h3>
+                        <p>Gap treino-teste de apenas 13.2% (abaixo do limite de 20%)<br>
+                        O modelo generaliza bem para novos dados.</p>
+                    </div>
+                    <div class="conclusion-card next">
+                        <i class="fas fa-bell"></i>
+                        <h3>✅ Alertas Confiáveis</h3>
+                        <p>Acurácia de 93.3% na detecção de níveis anormais de tensão.<br>
+                        Ideal para sistema de manutenção preditiva.</p>
+                    </div>
+                </div>
+
+                <div class="safety-footer-note">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="justificado">
+                        <strong>Resumo da Validação:</strong> O modelo preditivo do EL-PRED foi submetido a rigorosos testes de validação 
+                        (K-Fold, Time Series, Bootstrap, análise de resíduos, overfitting e matriz de confusão). 
+                        Todos os indicadores confirmam que o modelo é <strong>estável, preciso e confiável</strong> para uso em sistema 
+                        de manutenção preditiva. O próximo passo é a simulação do modelo em diferentes cenários operacionais.
+                    </div>
+                </div>
+
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <i class="fas fa-clipboard-list validation-icon"></i>
+                        <h3>Checklist de Validação</h3>
+                    </div>
+                    <div class="validation-grid">
+                        <span class="validation-badge badge-pass">✅ K-Fold CV (5x) - MAE &lt; 0.035V</span>
+                        <span class="validation-badge badge-pass">✅ Time Series Split - MAE &lt; 0.035V</span>
+                        <span class="validation-badge badge-pass">✅ Gap Treino-Teste &lt; 20%</span>
+                        <span class="validation-badge badge-pass">✅ Resíduos com média ~0</span>
+                        <span class="validation-badge badge-pass">✅ Normalidade confirmada (p&gt;0.05)</span>
+                        <span class="validation-badge badge-pass">✅ Acurácia Alertas &gt; 90%</span>
+                        <span class="validation-badge badge-pass">✅ Bootstrap IC 95% estreito</span>
+                        <span class="validation-badge badge-pass">✅ Curva de aprendizado convergente</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTA TÉCNICA -->
+        <div class="safety-footer-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div class="justificado">
+                <strong>Nota Técnica:</strong> A validação foi realizada com dados sintéticos. Para implementação em aeronaves reais, 
+                recomenda-se uma validação adicional com <strong>dados de campo</strong> e certificação conforme regulamentações 
+                aplicáveis (FAR/CS 25, DO-254, ARP4754).
+            </div>
+        </div>
+        <div id="teste">
+            <a href="Modelagem.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+            <a href="Simulacao.html" class="control-btn" id="nextStepLink">
+                <span>Próximo</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>

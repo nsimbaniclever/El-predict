@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Geração de Dados Sintéticos com Python</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Geração de Dados Sintéticos com Python</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE CONTROLE ==================== -->
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MENU LATERAL ==================== -->
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button id="closeMenuBtn" type="button" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#desafio" class="menu-link">
+                <i class="fas fa-chalkboard-user"></i> O Desafio
+            </a>
+            <a href="#solucao" class="menu-link">
+                <i class="fab fa-python"></i> Solução Python
+            </a>
+            <a href="#criterios" class="menu-link">
+                <i class="fas fa-sliders-h"></i> Critérios
+            </a>
+            <a href="#dataset" class="menu-link">
+                <i class="fas fa-table"></i> Dataset
+            </a>
+            <a href="#analise" class="menu-link">
+                <i class="fas fa-chart-line"></i> Análise
+            </a>
+            <a href="#proximos" class="menu-link">
+                <i class="fas fa-forward"></i> Próximos Passos
+            </a>
+            <a href="#contato" class="menu-link">
+                <i class="fas fa-envelope"></i> Contato
+            </a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">50</span>
+                <span class="stat-label">Voos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">10</span>
+                <span class="stat-label">Variáveis</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">1 min</span>
+                <span class="stat-label">Geração</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== OVERLAY PARA FECHAR MENU ==================== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-container">
+
+        <!-- Seção 1: O Desafio do Estudante na Rússia -->
+        <section class="section" id="desafio">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Sem Acesso a Dados Reais</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">Sou estudante de engenharia aeronáutica na Rússia e, como muitos colegas, enfrento uma realidade desafiadora: o acesso a aeronaves reais para coleta de dados é extremamente limitado. As barreiras incluem:</p>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Restrições de segurança</h4>
+                        <p>Aeroportos e hangares russos têm protocolos rigorosos de acesso</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h4>Custos proibitivos</h4>
+                        <p>Instrumentação profissional para monitoramento contínuo custa milhares de dólares</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Burocracia</h4>
+                        <p>Autorizações para pesquisa em aeronaves reais levam meses</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-globe"></i>
+                        <h4>Guerra e sanções</h4>
+                        <p>Desde 2022, o intercâmbio técnico com o Ocidente foi severamente limitado</p>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        Diante dessas dificuldades, precisei encontrar uma <strong>solução criativa e acessível</strong> para dar continuidade à minha pesquisa em manutenção preditiva.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: A Solução Criativa - Python -->
+        <section class="section" id="solucao">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Gerar Dados Sintéticos com Python 🐍</h2>
+            </div>
+            <div class="section-content">
+                <p>Sem acesso a uma aeronave real, decidi usar o <strong>Python</strong> para simular medições realistas de tensão e corrente. Esta abordagem trouxe benefícios enormes:</p>
+                
+                <div class="stats-summary">
+                    <div class="stats-summary-grid">
+                        <div class="stats-item">
+                            <span class="stats-label">💰 Custo de instrumentação</span>
+                            <span class="stats-value">$0</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Voos simulados</span>
+                            <span class="stats-value">50</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Reprodutibilidade</span>
+                            <span class="stats-value">100%</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Tempo para gerar</span>
+                            <span class="stats-value">1 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fab fa-python"></i>
+                    <div>
+                        <strong>Por que Python foi a escolha certa?</strong> Além de ser gratuito e amplamente documentado, Python possui bibliotecas especificamente projetadas para análise de dados (<code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>seaborn ou</code>  <code>scipy</code>), exatamente o que precisamos para o projeto EL-PRED. Um estudante na Rússia pode executar o script em qualquer laptop, sem investimento adicional.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Critérios para Geração dos Dados -->
+        <section class="section" id="criterios">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Critérios Técnicos para Geração dos Dados Sintéticos</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">Para que os dados fossem o mais próximo possível de serem <strong>realistas e úteis a fim de validação do método preditivo</strong>, estabeleci os seguintes critérios:</p>
+                
+                <h3>Quadro 1 – Parâmetros da Simulação</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Parâmetro</th><th>Valor</th><th>Justificativa</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="stats-label">Tensão inicial (vazio)</td><td>28,1 V</td><td>Valor típico de barramento 28V CC em aeronaves de pequeno porte</td></tr>
+                            <tr><td class="stats-label">Tendência de queda</td><td>-0,008 V por voo</td><td>Degradação progressiva de conectores e cabos (0,8V a cada 100 voos)</td></tr>
+                            <tr><td class="stats-label">Ruído de medição</td><td>±0,05 V</td><td>Simula erro humano e variação do instrumento</td></tr>
+                            <tr><td class="stats-label">Corrente total</td><td>15-45 A</td><td>Varia conforme equipamentos ativados (faróis, bombas, aviônicos)</td></tr>
+                            <tr><td class="stats-label">Temperatura ambiente</td><td>15-35 °C</td><td>Influência climática realista (inverno/verão russo)</td></tr>
+                            <tr><td class="stats-label">Efeito da corrente na tensão</td><td>-0,008 V/A</td><td>Queda ôhmica: maior carga = menor tensão</td></tr>
+                            <tr><td class="stats-label">Efeito da temperatura na tensão</td><td>-0,002 V/°C acima 25°C</td><td>Condutores mais quentes = maior resistência</td></tr>
+                            <tr><td class="stats-label">Limite crítico de falha</td><td>22,0 V</td><td>Abaixo deste valor, sistemas aviônicos podem desligar</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Dataset Gerado -->
+        <section class="section" id="dataset">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Dataset Gerado – 50 Voos Simulados</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">O script gerou <strong>50 registros</strong>, cada um contendo as 5 medições de tensão (conforme protocolo do Quadro 2), mais corrente, temperatura e observações. As primeiras 10 linhas do arquivo CSV são apresentadas abaixo.</p>
+                
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Voo nº</th>
+                                <th>Med1 (vazio)</th>
+                                <th>Med2 (barramento)</th>
+                                <th>Med3 (partida)</th>
+                                <th>Med4 (cruzeiro)</th>
+                                <th>Med5 (pós-pouso)</th>
+                                <th>Corrente (A)</th>
+                                <th>Temperatura (°C)</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>2024-03-01</td><td>1</td><td>28.132</td><td>27.756</td><td>25.217</td><td>27.993</td><td>27.490</td><td>22.8</td><td>24.5</td><td></td></tr>
+                            <tr><td>2024-03-02</td><td>2</td><td>27.983</td><td>27.771</td><td>25.089</td><td>27.779</td><td>27.297</td><td>40.8</td><td>28.1</td><td>Alta carga ativada</td></tr>
+                            <tr><td>2024-03-03</td><td>3</td><td>27.945</td><td>27.696</td><td>25.139</td><td>27.767</td><td>27.339</td><td>44.4</td><td>20.2</td><td>Alta carga ativada</td></tr>
+                            <tr><td>2024-03-04</td><td>4</td><td>28.156</td><td>27.811</td><td>25.224</td><td>27.964</td><td>27.414</td><td>20.2</td><td>17.0</td><td></td></tr>
+                            <tr><td>2024-03-05</td><td>5</td><td>28.095</td><td>27.808</td><td>25.189</td><td>27.816</td><td>27.532</td><td>25.4</td><td>34.6</td><td>Temperatura elevada</td></tr>
+                            <tr><td>2024-03-06</td><td>6</td><td>28.029</td><td>27.761</td><td>25.183</td><td>27.776</td><td>27.439</td><td>30.3</td><td>28.2</td><td></td></tr>
+                            <tr><td>2024-03-07</td><td>7</td><td>27.893</td><td>27.514</td><td>24.933</td><td>27.735</td><td>27.275</td><td>44.7</td><td>30.4</td><td>Alta carga ativada</td></tr>
+                            <tr><td>2024-03-08</td><td>8</td><td>28.102</td><td>27.849</td><td>25.148</td><td>27.907</td><td>27.458</td><td>23.9</td><td>23.6</td><td>Medição com ruído anormal</td></tr>
+                            <tr><td>2024-03-09</td><td>9</td><td>27.795</td><td>27.572</td><td>24.968</td><td>27.654</td><td>27.316</td><td>44.3</td><td>34.9</td><td>Alta carga ativada</td></tr>
+                            <tr><td>2024-03-10</td><td>10</td><td>27.880</td><td>27.625</td><td>25.055</td><td>27.690</td><td>27.250</td><td>33.9</td><td>27.3</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Legenda:</strong> Voos com observações especiais indicam condições atípicas (alta carga ou temperatura elevada), que podem mascarar a tendência real de degradação – exatamente o desafio que o EL-PRED busca resolver.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 5: Estatísticas -->
+        <section class="section" id="analise">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Análise Estatística e Tendência de Degradação</h2>
+            </div>
+            <div class="section-content">
+                <div class="stats-summary">
+                    <div class="stats-summary-grid" id="statsGrid">
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Inicial (vazio)</span>
+                            <span class="stats-value">28.13 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Final (vazio)</span>
+                            <span class="stats-value">27.68 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Degradação Total</span>
+                            <span class="stats-value">-0.45 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Taxa de Degradação</span>
+                            <span class="stats-value">-0.008 V/voos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Principais Conclusões dos Dados Gerados:</h3>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>📉 Queda detectada</h4>
+                        <p>A tensão de vazio caiu aproximadamente 0,45V ao longo de 50 voos</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>⚠️ Variação de carga mascara a tendência</h4>
+                        <p>Voos com alta corrente (>40A) apresentam tensão até 0,3V menor</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <h4>🌡️ Efeito térmico</h4>
+                        <p>Temperaturas elevadas (>32°C) reduzem adicionalmente a tensão</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>✅ Validação do método</h4>
+                        <p>Mesmo com ruídos, foi possível extrair a tendência de queda</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-chart-simple"></i>
+                    <div>
+                        <strong>Importante:</strong> Estes dados sintéticos demonstram que <strong>um multímetro comum e registro manual NÃO seriam suficientes</strong> para detectar a degradação com confiabilidade.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 6: Próximos Passos -->
+        <section class="section" id="proximos">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Próximos Passos do Projeto</h2>
+            </div>
+            <div class="section-content">
+                <p>Com os dados sintéticos validados, o projeto EL-PRED segue para as próximas etapas:</p>
+                
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Passo</th><th>Descrição</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Passo 1</td><td><a href="introducao.html">Introdução</a></td></tr>
+                            <tr><td>Passo 2</td><td>Geração de dados sintéticos com Python</td></tr>
+                            <tr><td>Passo 3</td><td>Análise Exploratória de Dados (EDA)</td></tr>
+                            <tr><td>Passo 4</td><td>Implementação do modelo preditivo</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section class="section" id="contato">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>📥 Adquirir o Arquivo CSV Completo</h2>
+            </div>
+            <div class="section-content">
+                <div class="info-card">
+                    <i class="fas fa-database"></i>
+                    <div>
+                        O dataset completo com 50 voos está disponível. Entre em contato pelas redes sociais:
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nota de Segurança -->
+        <div class="safety-footer-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Nota Técnica:</strong> Os dados apresentados são <strong>sintéticos</strong> e foram gerados exclusivamente para fins de pesquisa e desenvolvimento do método preditivo.
+            </div>
+        </div>
+        <div id="teste">
+            <a href="../index.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+            <a href="Analise.html" class="control-btn" id="nextStepLink">
+                <span>Próximo</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>

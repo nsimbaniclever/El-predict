@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Análise Exploratória de Dados (EDA) | 50 Voos Simulados</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Análise Exploratória de Dados</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BARRA DE CONTROLE ==================== -->
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MENU LATERAL (SIMPLIFICADO) ==================== -->
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button type="button" id="closeMenuBtn" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#dataset" class="menu-link">
+                <i class="fas fa-table"></i> Dataset
+            </a>
+            <a href="#statistics" class="menu-link">
+                <i class="fas fa-chart-simple"></i> Estatísticas
+            </a>
+            <a href="#degradation" class="menu-link">
+                <i class="fas fa-chart-line"></i> Tendência
+            </a>
+            <a href="#correlations" class="menu-link">
+                <i class="fas fa-link"></i> Correlações
+            </a>
+            <a href="#charts" class="menu-link">
+                <i class="fas fa-image"></i> Gráficos
+            </a>
+            <a href="#conclusions" class="menu-link">
+                <i class="fas fa-check-double"></i> Conclusões
+            </a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">50</span>
+                <span class="stat-label">Voos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">10</span>
+                <span class="stat-label">Variáveis</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">11</span>
+                <span class="stat-label">Gráficos</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== OVERLAY PARA FECHAR MENU ==================== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-container">
+        
+        <!-- ==================== SEÇÃO: DATASET ==================== -->
+        <section class="section" id="dataset">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Dataset Gerado - 50 Voos Simulados</h2>
+            </div>
+            
+            <div class="section-content">
+                <p class="paragrafo">Foram gerados <strong>50 registros</strong> simulando medições reais de um barramento 28V CC de aeronave de pequeno porte. Cada registro contém as 5 medições de tensão em diferentes momentos do voo, corrente total, temperatura ambiente e observações.</p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="justificado">
+                        <strong>Tendência programada:</strong> Degradação de -0,008 V por voo (simulando envelhecimento de conectores e cabos) + ruído de medição de ±0,05 V.
+                    </div>
+                </div>
+
+                <h3>Primeiros 10 voos do dataset</h3>
+                <div class="table-wrapper">
+                    <table class="data-table small-text" id="datasetPreview">
+                        <thead>
+                            <tr>
+                                <th>Data</th><th>Voo</th><th>Med1 (vazio)</th><th>Med2 (barramento)</th><th>Med3 (partida)</th>
+                                <th>Med4 (cruzeiro)</th><th>Med5 (pós-pouso)</th><th>Corrente (A)</th><th>Temperatura (°C)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>2024-03-01</td><td>1</td><td>28.132</td><td>27.756</td><td>25.217</td><td>27.993</td><td>27.490</td><td>22.8</td><td>24.5</td></tr>
+                            <tr><td>2024-03-02</td><td>2</td><td>27.983</td><td>27.771</td><td>25.089</td><td>27.779</td><td>27.297</td><td>40.8</td><td>28.1</td></tr>
+                            <tr><td>2024-03-03</td><td>3</td><td>27.945</td><td>27.696</td><td>25.139</td><td>27.767</td><td>27.339</td><td>44.4</td><td>20.2</td></tr>
+                            <tr><td>2024-03-04</td><td>4</td><td>28.156</td><td>27.811</td><td>25.224</td><td>27.964</td><td>27.414</td><td>20.2</td><td>17.0</td></tr>
+                            <tr><td>2024-03-05</td><td>5</td><td>28.095</td><td>27.808</td><td>25.189</td><td>27.816</td><td>27.532</td><td>25.4</td><td>34.6</td></tr>
+                            <tr><td>2024-03-06</td><td>6</td><td>28.029</td><td>27.761</td><td>25.183</td><td>27.776</td><td>27.439</td><td>30.3</td><td>28.2</td></tr>
+                            <tr><td>2024-03-07</td><td>7</td><td>27.893</td><td>27.514</td><td>24.933</td><td>27.735</td><td>27.275</td><td>44.7</td><td>30.4</td></tr>
+                            <tr><td>2024-03-08</td><td>8</td><td>28.102</td><td>27.849</td><td>25.148</td><td>27.907</td><td>27.458</td><td>23.9</td><td>23.6</td></tr>
+                            <tr><td>2024-03-09</td><td>9</td><td>27.795</td><td>27.572</td><td>24.968</td><td>27.654</td><td>27.316</td><td>44.3</td><td>34.9</td></tr>
+                            <tr><td>2024-03-10</td><td>10</td><td>27.880</td><td>27.625</td><td>25.055</td><td>27.690</td><td>27.250</td><td>33.9</td><td>27.3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="justificado">
+                        <strong>Observações sobre os dados:</strong> Voos com observações especiais (alta carga, temperatura elevada, ruído anormal) demonstram como variações operacionais mascaram a tendência real de degradação.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: ESTATÍSTICAS ==================== -->
+        <section class="section" id="statistics">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Estatísticas Descritivas</h2>
+            </div>
+            
+            <div class="section-content">
+                <p>Análise estatística das principais variáveis do dataset:</p>
+                
+                <div class="stats-summary">
+                    <div class="stats-summary-grid">
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Vazio - Média</span>
+                            <span class="stats-value">27.94 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Vazio - Desvio Padrão</span>
+                            <span class="stats-value">±0.146 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Cruzeiro - Média</span>
+                            <span class="stats-value">27.68 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Tensão Cruzeiro - Desvio Padrão</span>
+                            <span class="stats-value">±0.157 V</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Corrente Média</span>
+                            <span class="stats-value">30.2 A</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Corrente - Desvio Padrão</span>
+                            <span class="stats-value">±9.2 A</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Temperatura Média</span>
+                            <span class="stats-value">25.4 °C</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Temperatura - Desvio Padrão</span>
+                            <span class="stats-value">±5.2 °C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: TENDÊNCIA ==================== -->
+        <section class="section" id="degradation">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Tendência de Degradação</h2>
+            </div>
+            
+            <div class="section-content">
+                <div class="highlight-box">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>Principal descoberta:</strong> A tensão de vazio caiu aproximadamente 0,45V ao longo de 50 voos, confirmando a tendência programada de degradação.
+                    </div>
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Tensão Inicial (vazio)</span>
+                        <span class="stats-value">28.13 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Tensão Final (vazio)</span>
+                        <span class="stats-value">27.68 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Degradação Total</span>
+                        <span class="stats-value">-0.45 V</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Taxa de Degradação</span>
+                        <span class="stats-value">-0.008 V/voos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: CORRELAÇÕES ==================== -->
+        <section class="section" id="correlations">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Análise de Correlações</h2>
+            </div>
+            
+            <div class="section-content">
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Corrente vs Tensão</h4>
+                        <p>Correlação: <strong>-0.73</strong><br>Forte correlação negativa</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <h4>Temperatura vs Tensão</h4>
+                        <p>Correlação: <strong>-0.52</strong><br>Moderada correlação negativa</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Tensões entre momentos</h4>
+                        <p>Correlação: <strong>+0.68 a +0.85</strong><br>Fortes correlações positivas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: GRÁFICOS ==================== -->
+        <section class="section" id="charts">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Visualizações Gráficas</h2>
+            </div>
+            
+            <div class="section-content">
+                <div class="charts-section">
+                    <p class="chart-description">Os 11 gráficos a seguir foram gerados a partir da análise exploratória de dados:</p>
+                    
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">01</span>
+                                <h4>Evolução das Tensões</h4>
+                            </div>
+                            <img src="../Fotos/01_evolucao_tensoes.png" alt="Evolução das Tensões" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Comparação das 5 medições de tensão ao longo dos 50 voos.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">02</span>
+                                <h4>Tensão Durante Partida</h4>
+                            </div>
+                            <img src="../Fotos/02_tensao_partida.png" alt="Tensão durante partida" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Tensão mínima durante partida do motor. Linhas indicam níveis de atenção (24.5V) e crítico (24.0V).</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">03</span>
+                                <h4>Corrente Total</h4>
+                            </div>
+                            <img src="../Fotos/03_corrente_total.png" alt="Corrente total" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Corrente total em cada voo (15-45A).</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">04</span>
+                                <h4>Temperatura vs Tensão</h4>
+                            </div>
+                            <img src="../Fotos/04_temperatura_vs_tensao.png" alt="Temperatura vs Tensão" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Relação entre temperatura ambiente e tensão em cruzeiro.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">05</span>
+                                <h4>Corrente vs Tensão</h4>
+                            </div>
+                            <img src="../Fotos/05_corrente_vs_tensao.png" alt="Corrente vs Tensão" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Queda ôhmica: relação corrente-tensão.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">06</span>
+                                <h4>Boxplot das Medições</h4>
+                            </div>
+                            <img src="../Fotos/06_boxplot_tensoes.png" alt="Boxplot das medições" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Distribuição estatística das 5 medições.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">07</span>
+                                <h4>Histograma - Tensão Vazio</h4>
+                            </div>
+                            <img src="../Fotos/07_histograma_tensao_vazio.png" alt="Histograma" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Distribuição da tensão de vazio.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">08</span>
+                                <h4>Tendência - Média Móvel</h4>
+                            </div>
+                            <img src="../Fotos/08_tendencia_media_movel.png" alt="Média móvel" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Suavização dos dados brutos com média móvel.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">09</span>
+                                <h4>Matriz de Correlação</h4>
+                            </div>
+                            <img src="../Fotos/09_matriz_correlacao.png" alt="Matriz de correlação" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Heatmap mostrando todas as correlações entre as variáveis.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">10</span>
+                                <h4>Degradação por Período</h4>
+                            </div>
+                            <img src="../Fotos/10_degradacao_por_periodo.png" alt="Degradação por período" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Análise da degradação em 5 períodos.</p>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span class="chart-number">11</span>
+                                <h4>Pontos Críticos e Alertas</h4>
+                            </div>
+                            <img src="../Fotos/11_pontos_criticos_alertas.png" alt="Pontos críticos" class="chart-img" onerror="this.style.display='none'">
+                            <p class="chart-caption">Identificação do primeiro voo que atingiu níveis críticos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO: CONCLUSÕES ==================== -->
+        <section class="section" id="conclusions">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Conclusões da Análise</h2>
+            </div>
+            
+            <div class="section-content">
+                <div class="conclusion-grid">
+                    <div class="conclusion-card found">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Principais Descobertas</h3>
+                        <ul>
+                            <li>📉 Degradação detectada: 0,45V em 50 voos</li>
+                            <li>⚠️ Variação de carga mascara a tendência</li>
+                            <li>🌡️ Efeito térmico significativo</li>
+                            <li>✅ Método validado mesmo com ruídos</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card validated">
+                        <i class="fas fa-flask"></i>
+                        <h3>Hipótese Validada</h3>
+                        <p>Multímetro comum e registro manual NÃO seriam suficientes para detectar esta degradação com confiabilidade.</p>
+                    </div>
+                    <div class="conclusion-card next">
+                        <i class="fas fa-arrow-right"></i>
+                        <h3>Próximos Passos</h3>
+                        <ul>
+                            <li>🔧 Implementar modelo preditivo</li>
+                            <li>📊 Treinar Machine Learning</li>
+                            <li>📱 Desenvolver dashboard</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="safety-footer-note">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="justificado">
+                        <strong>Resumo executivo:</strong> A análise exploratória confirma que a degradação progressiva da tensão pode ser detectada estatisticamente, desde que os dados sejam coletados de forma padronizada e automatizada.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="teste">
+            <a href="Sintetico.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+            <a href="Modelagem.html" class="control-btn" id="nextStepLink">
+                <span>Próximo</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>

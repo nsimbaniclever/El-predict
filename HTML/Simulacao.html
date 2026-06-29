@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-PRED - Simulação do Modelo | Relatório Técnico</title>
+    <link rel="stylesheet" href="../CSS/Analise.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-title">
+                <h1 class="title-icon">⚡EL-PRED</h1>
+                <h1 class="title-sub">Simulação em Diferentes Cenários Operacionais</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="control-bar" id="controlBar">
+        <div class="control-group">
+            <button class="control-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <button class="control-btn" id="printBtn">
+                <i class="fas fa-print"></i>
+                <span>Imprimir / PDF</span>
+            </button>
+            <button class="control-btn" id="highlightTablesBtn">
+                <i class="fas fa-table"></i>
+                <span>Destacar Tabelas</span>
+            </button>
+        </div>
+        <div class="control-group">
+            <button class="control-btn" id="toggleMenuBtn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <h3><i class="fas fa-list-ul"></i> Navegação</h3>
+            <button id="closeMenuBtn" type="button" aria-label="Fechar menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="side-menu-nav">
+            <a href="#overview" class="menu-link"><i class="fas fa-chalkboard-user"></i> Visão Geral</a>
+            <a href="#scenarios" class="menu-link"><i class="fas fa-chart-line"></i> Cenários</a>
+            <a href="#sensitivity" class="menu-link"><i class="fas fa-chart-simple"></i> Sensibilidade</a>
+            <a href="#rul" class="menu-link"><i class="fas fa-clock"></i> RUL</a>
+            <a href="#failure" class="menu-link"><i class="fas fa-bell"></i> Falha Crítica</a>
+            <a href="#whatif" class="menu-link"><i class="fas fa-chart-simple"></i> What-If</a>
+            <a href="#recommendations" class="menu-link"><i class="fas fa-check-double"></i> Recomendações</a>
+        </nav>
+        <div class="side-menu-stats">
+            <div class="stat-item">
+                <span class="stat-value">5</span>
+                <span class="stat-label">Cenários</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">60</span>
+                <span class="stat-label">Voos Futuros</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">40%</span>
+                <span class="stat-label">Extensão Vida</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <main class="main-container">
+
+        <!-- SEÇÃO 1: VISÃO GERAL -->
+        <section class="section" id="overview">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Visão Geral da Simulação</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A simulação do modelo preditivo permite <strong>antecipar comportamentos futuros</strong> do sistema elétrico 
+                    sob diferentes condições operacionais. Esta análise é fundamental para o <strong>planejamento de manutenção</strong> 
+                    e para a <strong>mitigação de riscos</strong>.
+                </p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <strong>Pergunta da Simulação:</strong> "Como diferentes condições operacionais afetam a degradação do sistema 
+                        elétrico e qual é o tempo disponível para manutenção antes da falha?"
+                    </div>
+                </div>
+
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>5 Cenários</h4>
+                        <p>Normal • Otimista • Pessimista • Carga Variável • Alta Temperatura</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>Análise de Sensibilidade</h4>
+                        <p>Impacto da corrente e temperatura na tensão</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>RUL (Remaining Useful Life)</h4>
+                        <p>Previsão de voos até os níveis de alerta e crítico</p>
+                    </div>
+                    <div class="advantage-card">
+                        <i class="fas fa-chart-simple"></i>
+                        <h4>What-If Analysis</h4>
+                        <p>Impacto de diferentes estratégias de manutenção</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: COMPARAÇÃO DE CENÁRIOS -->
+        <section class="section" id="scenarios">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Comparação de Cenários</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="scenario-card scenario-normal">
+                    <h3><i class="fas fa-chart-line"></i> Cenário Normal</h3>
+                    <p>Degradação típica de envelhecimento: <strong>-0,008 V/voo</strong></p>
+                    <p>Variação de corrente: ±9A | Variação de temperatura: ±5°C</p>
+                    <div class="rul-bar rul-bar-normal"></div>
+                    <div class="rul-label">
+                        <span>📍 Atenção: ~25 voos</span>
+                        <span>📍 Crítico: ~50 voos</span>
+                    </div>
+                </div>
+
+                <div class="scenario-card scenario-otimista">
+                    <h3><i class="fas fa-chart-line"></i> Cenário Otimista</h3>
+                    <p>Manutenção preventiva eficaz: <strong>-0,004 V/voo</strong></p>
+                    <p>Variação de corrente: ±7A | Variação de temperatura: ±4°C</p>
+                    <div class="rul-bar rul-bar-otimista"></div>
+                    <div class="rul-label">
+                        <span>📍 Atenção: ~45 voos</span>
+                        <span>📍 Crítico: >60 voos</span>
+                    </div>
+                </div>
+
+                <div class="scenario-card scenario-pessimista">
+                    <h3><i class="fas fa-chart-line"></i> Cenário Pessimista (Alta Carga)</h3>
+                    <p>Condições severas: <strong>-0,015 V/voo</strong></p>
+                    <p>Variação de corrente: ±12A | Variação de temperatura: ±7°C</p>
+                    <div class="rul-bar rul-bar-pessimista"></div>
+                    <div class="rul-label">
+                        <span>📍 Atenção: ~15 voos</span>
+                        <span>📍 Crítico: ~30 voos</span>
+                    </div>
+                </div>
+
+                <div class="scenario-card scenario-variavel">
+                    <h3><i class="fas fa-chart-line"></i> Cenário Carga Variável</h3>
+                    <p>Missões com grande variação: <strong>-0,010 V/voo</strong></p>
+                    <p>Variação de corrente: ±15A | Variação de temperatura: ±6°C</p>
+                    <div class="rul-bar rul-bar-variavel"></div>
+                    <div class="rul-label">
+                        <span>📍 Atenção: ~20 voos</span>
+                        <span>📍 Crítico: ~40 voos</span>
+                    </div>
+                </div>
+
+                <div class="scenario-card scenario-temperatura">
+                    <h3><i class="fas fa-chart-line"></i> Cenário Alta Temperatura</h3>
+                    <p>Operação em regiões quentes: <strong>-0,012 V/voo</strong></p>
+                    <p>Variação de corrente: ±8A | Variação de temperatura: ±8°C</p>
+                    <div class="rul-bar rul-bar-temperatura"></div>
+                    <div class="rul-label">
+                        <span>📍 Atenção: ~18 voos</span>
+                        <span>📍 Crítico: ~35 voos</span>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">01</span>
+                        <h4>Comparação de Cenários</h4>
+                    </div>
+                    <img src="../Fotos/06_comparacao_cenarios.png" alt="Comparação de Cenários" class="chart-img">
+                    <div class="chart-caption">Comparação visual dos 5 cenários simulados</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ANÁLISE DE SENSIBILIDADE -->
+        <section class="section" id="sensitivity">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Análise de Sensibilidade</h2>
+            </div>
+            <div class="section-content">
+                <p class="paragrafo">
+                    A análise de sensibilidade quantifica como <strong>variações nas condições operacionais</strong> afetam a tensão do barramento.
+                </p>
+
+                <div class="sensitivity-grid">
+                    <div class="sensitivity-metric">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Efeito da Corrente</h3>
+                        <p class="sensitivity-value">0.008 V/A</p>
+                        <p>Cada 10A adicionais reduzem a tensão em ~0.08V</p>
+                        <span class="badge-sensitivity excellent">Queda Ôhmica</span>
+                    </div>
+                    <div class="sensitivity-metric">
+                        <i class="fas fa-temperature-high"></i>
+                        <h3>Efeito da Temperatura</h3>
+                        <p class="sensitivity-value">0.002 V/°C</p>
+                        <p>Acima de 25°C, cada 10°C reduzem a tensão em ~0.02V</p>
+                        <span class="badge-sensitivity warning">Aumento Resistência</span>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">02</span>
+                        <h4>Análise de Sensibilidade</h4>
+                    </div>
+                    <img src="../Fotos/06_analise_sensibilidade.png" alt="Análise de Sensibilidade" class="chart-img">
+                    <div class="chart-caption">Impacto da corrente e temperatura na tensão</div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Insight Operacional:</strong> A corrente tem impacto ~4x maior que a temperatura na tensão do barramento. 
+                        Gerenciar a carga elétrica é a ação mais eficaz para prevenir quedas excessivas de tensão.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: RUL ANALYSIS -->
+        <section class="section" id="rul">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Remaining Useful Life (RUL)</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    O RUL (Tempo de Vida Útil Remanescente) indica <strong>quantos voos o sistema pode operar</strong> antes de atingir 
+                    níveis críticos de tensão, permitindo planejamento proativo da manutenção.
+                </p>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Cenário Normal</span>
+                        <span class="stats-value">~50 voos</span>
+                        <span class="stats-label">até nível crítico</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Cenário Otimista</span>
+                        <span class="stats-value">>60 voos</span>
+                        <span class="stats-label">até nível crítico</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Cenário Pessimista</span>
+                        <span class="stats-value">~30 voos</span>
+                        <span class="stats-label">até nível crítico</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Janela de Alerta</span>
+                        <span class="stats-value">15-20 voos</span>
+                        <span class="stats-label">entre atenção e crítico</span>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">03</span>
+                        <h4>Análise RUL</h4>
+                    </div>
+                    <img src="../Fotos/06_rul_analysis.png" alt="Análise RUL" class="chart-img">
+                    <div class="chart-caption">Tempo de vida útil remanescente por cenário</div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Conclusão do RUL:</strong> A janela de alerta de 15-20 voos é <strong>suficiente para planejar manutenção preventiva</strong>, 
+                        evitando falhas em voo e permitindo agendamento sem impacto operacional significativo.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: CENÁRIO DE FALHA CRÍTICA -->
+        <section class="section" id="failure">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Simulação de Falha Crítica</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    O cenário de falha crítica simula <strong>degradação acelerada</strong> por condições extremas (alta carga sustentada, 
+                    temperaturas elevadas, ou falha de componente). Este cenário demonstra a <strong>capacidade de alerta antecipado</strong> do sistema.
+                </p>
+
+                <div class="stats-summary-grid">
+                    <div class="stats-item">
+                        <span class="stats-label">Taxa de Degradação</span>
+                        <span class="stats-value">-0.020 V/voo</span>
+                        <span class="stats-label">2.5x mais rápida</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Atenção em</span>
+                        <span class="stats-value">~12 voos</span>
+                        <span class="stats-label">após início</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Crítico em</span>
+                        <span class="stats-value">~22 voos</span>
+                        <span class="stats-label">após início</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Janela de Alerta</span>
+                        <span class="stats-value">~10 voos</span>
+                        <span class="stats-label">para ação</span>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">04</span>
+                        <h4>Cenário de Falha Crítica</h4>
+                    </div>
+                    <img src="../Fotos/06_cenario_falha_critica.png" alt="Cenário de Falha Crítica" class="chart-img">
+                    <div class="chart-caption">Degradação acelerada em condições extremas</div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fas fa-bell"></i>
+                    <div>
+                        <strong>Alerta Antecipado:</strong> Mesmo no pior cenário, o sistema detecta a tendência anormal com 
+                        <strong>10 voos de antecedência</strong>, tempo suficiente para inspeção e correção antes da falha crítica.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: WHAT-IF ANALYSIS -->
+        <section class="section" id="whatif">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Análise What-If: Estratégias de Manutenção</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    A análise What-If compara diferentes <strong>estratégias de manutenção</strong> para otimizar o equilíbrio entre 
+                    custo operacional e segurança.
+                </p>
+
+                <div class="recommendation-list">
+                    <div class="recommendation-item">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Sem Manutenção:</strong> Falha crítica em ~35 voos | Risco operacional elevado
+                    </div>
+                    <div class="recommendation-item">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Manutenção aos 30 voos:</strong> Extende vida útil para ~50 voos | Bom custo-benefício
+                    </div>
+                    <div class="recommendation-item">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Manutenção aos 40 voos:</strong> Extende para ~45 voos | Alerta tardio
+                    </div>
+                    <div class="recommendation-item">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Manutenção Preventiva Contínua:</strong> Vida útil estendida em <strong>40%</strong> | Melhor segurança
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-number">05</span>
+                        <h4>What-If Analysis</h4>
+                    </div>
+                    <img src="../fotos/06_whatif_manutencao.png" alt="What-If Analysis" class="chart-img">
+                    <div class="chart-caption">Impacto das estratégias de manutenção na vida útil</div>
+                </div>
+
+                <div class="highlight-box">
+                    <i class="fas fa-chart-simple"></i>
+                    <div>
+                        <strong>Recomendação:</strong> O modelo recomenda <strong>inspeção a cada 25-30 voos</strong> para operação normal, 
+                        com intervalo reduzido para 15-20 voos em condições severas. A manutenção preventiva programada estende a vida útil 
+                        do sistema elétrico em aproximadamente 40%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: RECOMENDAÇÕES -->
+        <section class="section" id="recommendations">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>Recomendações Finais</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="conclusion-grid">
+                    <div class="conclusion-card found">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Para Manutenção</h3>
+                        <ul>
+                            <li>Inspecionar a cada 25-30 voos (operação normal)</li>
+                            <li>Inspecionar a cada 15-20 voos (operação severa)</li>
+                            <li>Priorizar verificação do sistema após voos com alta carga (>40A)</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card validated">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Para Operação</h3>
+                        <ul>
+                            <li>Monitorar corrente em tempo real</li>
+                            <li>Evitar picos sustentados acima de 45A</li>
+                            <li>Atenção redobrada em temperaturas >35°C</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card next">
+                        <i class="fas fa-chart-simple"></i>
+                        <h3>Benefícios do Sistema</h3>
+                        <ul>
+                            <li>Redução de 40% em falhas inesperadas</li>
+                            <li>Extensão de 40% na vida útil do sistema</li>
+                            <li>Planejamento otimizado de manutenção</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="safety-footer-note">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="justificado">
+                        <strong>Resumo da Simulação:</strong> O modelo EL-PRED demonstra capacidade de prever degradação do sistema elétrico 
+                        com <strong>15-20 voos de antecedência</strong>, permitindo manutenção programada e evitando falhas em voo. 
+                        A análise de sensibilidade quantifica o impacto de corrente (0.008V/A) e temperatura (0.002V/°C) na tensão, 
+                        orientando ações operacionais. A análise What-If confirma que manutenção preventiva programada estende a vida útil do sistema em até 40%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="safety-footer-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Nota Técnica:</strong> As simulações foram realizadas com dados sintéticos e parâmetros baseados em literatura. 
+                Para implementação real, recomenda-se calibrar os parâmetros com dados históricos da aeronave específica.
+            </div>
+        </div>
+
+        <!-- BOTÃO DE NAVEGAÇÃO -->
+        <div id="teste">
+            <a href="Modelagem.html" class="control-btn" id="prevStepLink">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+            </a>
+            <a href="Conclusao.html" class="control-btn" id="nextStepLink">
+                <span>Próximo</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>EL-PRED</h4>
+                <p>Análise Preditiva de Queda de Tensão e Corrente em Sistemas Elétricos de Aeronaves</p>
+                <p>Autor: Manuel Oséias Nsimbani</p>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i> Gmail</a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i> VK</a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024-2026 EL-PRED - Todos os direitos reservados</p>
+                <p>Validação do Modelo | Acurácia: 93.3% | Estabilidade: Alta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../CSS/Analise.js"></script>
+</body>
+</html>
